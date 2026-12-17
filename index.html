@@ -425,7 +425,7 @@ const P = [
  {n:'Brinco Flor',cod:'165139',tipo:'brinco',fins:['rodio'],arte:'flor',foto:'fotos/brinco-flor.jpg',selo:'',mais:['fotos/brinco-flor-2.jpg']},
  {n:'Brinco Pérola Luxo',cod:'169026',tipo:'brinco',fins:['rodio'],arte:'perola',foto:'fotos/brinco-perola-luxo.jpg',selo:'Peça única',mais:['fotos/brinco-perola-luxo-2.jpg']},
  {n:'Brinco Círculo Triplo',cod:'170122',tipo:'brinco',fins:['dourado'],arte:'circulo',foto:'fotos/brinco-circulo-triplo.jpg',selo:'',mais:['fotos/brinco-circulo-triplo-2.jpg']},
- {n:'Brinco Abelha',cod:'171092',tipo:'brinco',fins:['dourado','rodio'],arte:'abelha',foto:'fotos/brinco-abelha.jpg',selo:'',mais:['fotos/brinco-abelha-2.jpg']},
+ {n:'Brinco Abelha',cod:'171092',codF:{dourado:'171091'},tipo:'brinco',fins:['dourado','rodio'],arte:'abelha',foto:'fotos/brinco-abelha.jpg',selo:'',mais:['fotos/brinco-abelha-2.jpg']},
  {n:'Brinco Pérola Dupla',cod:'173048',tipo:'brinco',fins:['dourado'],arte:'perolaDupla',foto:'fotos/brinco-perola-dupla.jpg',selo:'',mais:['fotos/brinco-perola-dupla-2.jpg']},
  {n:'Brinco Navete',cod:'174331',tipo:'brinco',fins:['rodio'],arte:'navete',foto:'fotos/brinco-navete.jpg',selo:'',mais:['fotos/brinco-navete-2.jpg']},
  {n:'Brinco Curvas',cod:'169177',tipo:'argola',fins:['dourado'],arte:'curvas',foto:'fotos/brinco-curvas.jpg',selo:'',mais:['fotos/brinco-curvas-2.jpg']},
@@ -531,7 +531,8 @@ const slug = p => (p.foto||p.n).replace(/^fotos\//,'').replace(/\.[a-z]+$/,'').n
   Quando a Vercel tiver as chaves configuradas, /api/estoque devolve preço e quantidade
   direto do app de gestão. Sem isso (ou fora do ar), o site volta a funcionar só pelo WhatsApp. */
 let EST = {ativo:false, pecas:{}};
-const est = p => EST.ativo && p.cod && EST.pecas[p.cod] ? EST.pecas[p.cod] : null;
+const codOf = (p,f) => (p.codF && p.codF[f]) || p.cod;
+const est = (p,f) => { const c = codOf(p,f); return EST.ativo && c && EST.pecas[c] ? EST.pecas[c] : null };
 const brl = v => (Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const carregaEstoque = () => fetch('api/estoque',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
  if(!j||!j.ativo) return; const antes=JSON.stringify(EST); EST=j; if(JSON.stringify(EST)!==antes){draw(); if(cur>=0) renderPeca(cur)}
@@ -539,7 +540,7 @@ const carregaEstoque = () => fetch('api/estoque',{cache:'no-store'}).then(r=>r.o
 const selo = (p,e) => e ? (e.disponivel>0 ? p.selo : e.reservado>0 ? 'Reservada agora' : 'Esgotada') : p.selo;
 
 const card = (p,i) => {
- const f = pick[i], e = est(p), sl = selo(p,e);
+ const f = pick[i], e = est(p,f), sl = selo(p,e);
  const msg = `Olá, Fabi! Vi no site e tenho interesse nesta peça: ${p.n} (${FIN[f].toLowerCase()}). Está disponível?`;
  const pic = p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.n)}, ${FIN[f].toLowerCase()}" loading="lazy">` : art(p.arte,f);
  const dots = p.fins.map(x=>`<button type="button" class="dot ${x}" data-i="${i}" data-f="${x}" aria-pressed="${x===f}" aria-label="${FIN[x]}" title="${FIN[x]}"></button>`).join('');
@@ -553,7 +554,8 @@ const card = (p,i) => {
   </div></article>`;
 };
 const draw = () => {
- const list = P.map((p,i)=>[p,i]).filter(([p])=>(fT==='todos'||p.tipo===fT)&&(fF==='todos'||p.fins.includes(fF)));
+ const fora = ([p,i]) => { const e = est(p,pick[i]); return e && !e.disponivel && !e.reservado ? 1 : 0 };
+ const list = P.map((p,i)=>[p,i]).filter(([p])=>(fT==='todos'||p.tipo===fT)&&(fF==='todos'||p.fins.includes(fF))).sort((a,b)=>fora(a)-fora(b)||a[1]-b[1]);
  $('grid').innerHTML = list.length ? list.map(([p,i])=>card(p,i)).join('') : '<p class="empty">Nenhuma peça com esse filtro por enquanto.</p>';
  $('count').textContent = list.length===P.length ? `${P.length} peças na vitrine` : `${list.length} de ${P.length} peças`;
 };
@@ -576,7 +578,7 @@ const fotosDe = p => [p.foto, ...(p.mais||[])].filter(Boolean);
 const msgDe = (p,f) => `Olá, Fabi! Vi no site e tenho interesse nesta peça: ${p.n} (${FIN[f].toLowerCase()}). Está disponível?`;
 
 const renderPeca = i => {
- const p = P[i], f = pick[i], fs = fotosDe(p), n = P.length, e = est(p);
+ const p = P[i], f = pick[i], fs = fotosDe(p), n = P.length, e = est(p,f);
  const prev = P[(i-1+n)%n], next = P[(i+1)%n];
  const rel = P.map((q,j)=>[q,j]).filter(([q,j])=>j!==i).sort((a,b)=>(b[0].tipo===p.tipo)-(a[0].tipo===p.tipo)||((a[1]-i+n)%n)-((b[1]-i+n)%n)).slice(0,4);
  const src = fs[img] || fs[0];
@@ -692,7 +694,7 @@ dlg.addEventListener('close', () => { pare(); carregaEstoque() });
 dlg.addEventListener('click', e => { if(e.target===dlg || e.target.closest('[data-fechar]')) fecha() });
 
 const abrirPix = i => {
- const p = P[i], f = pick[i], e = est(p); if(!e||!e.disponivel) return;
+ const p = P[i], f = pick[i], e = est(p,f); if(!e||!e.disponivel) return;
  atual = {i, peca:p.n, banho:f==='dourado'?'Dourado':'Ródio branco', valor:e.preco};
  let dados = {}; try{ dados = JSON.parse(localStorage.getItem('fabi-cliente')||'{}') }catch{}
  pbody.innerHTML = `
@@ -717,7 +719,7 @@ const abrirPix = i => {
   try{ localStorage.setItem('fabi-cliente', JSON.stringify(fd)) }catch{}
   b.disabled = true; b.textContent = 'Gerando o Pix…'; er.textContent = '';
   try{
-   const r = await fetch('api/pix',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fd, codigo:p.cod, peca:p.n, banho:atual.banho})});
+   const r = await fetch('api/pix',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fd, codigo:codOf(p,f), peca:p.n, banho:atual.banho})});
    const j = await r.json().catch(()=>({}));
    if(!r.ok) throw new Error(j.erro||'Não consegui gerar o Pix agora.');
    const v = {...atual, ...j, slug:slug(p)}; salva(v); mostraQR(v); carregaEstoque();
