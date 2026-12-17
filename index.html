@@ -390,7 +390,7 @@ chips($('fFin'),FINS,()=>fF,v=>{fF=v;if(v!=='todos')P.forEach((p,i)=>{if(p.fins.
 
 const card = (p,i) => {
  const f = pick[i];
- const msg = `Olá, Fabi! Vi no site e tenho interesse no ${p.n} (${FIN[f].toLowerCase()}). Está disponível?`;
+ const msg = `Olá, Fabi! Vi no site e tenho interesse nesta peça: ${p.n} (${FIN[f].toLowerCase()}). Está disponível?`;
  const pic = p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.n)}, ${FIN[f].toLowerCase()}" loading="lazy">` : art(p.arte,f);
  const dots = p.fins.map(x=>`<button type="button" class="dot ${x}" data-i="${i}" data-f="${x}" aria-pressed="${x===f}" aria-label="${FIN[x]}" title="${FIN[x]}"></button>`).join('');
  return `<article class="card">
