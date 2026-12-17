@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabi Semijoias</title>
+<meta name="claude:search" content="Site-vitrine de uma marca de semijoias, com catálogo de brincos, argolas, colar e pulseira em banho dourado e ródio branco. A pessoa filtra as peças por tipo e acabamento e pede cada uma por mensagem, sem carrinho nem checkout. Visual clean em branco e dourado com detalhes rosé, no estilo de uma vitrine de joalheria ou lookbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120e);
+--ink:light-dark(#2d241c,#f4ebdc);
+--soft:light-dark(#6f6152,#c9b9a2);
+--gold:light-dark(#a87b32,#dcb66c);
+--gold2:light-dark(#c9a25a,#b8904a);
+--line:light-dark(#ece1cf,#3a2f24);
+--ros:light-dark(#f7e4de,#2f2320);
+--ros2:light-dark(#fbefeb,#241b18);
+--tile:light-dark(#fdf6f3,#201914);
+--btn:light-dark(#2d241c,#f4ebdc);--btnInk:light-dark(#fff,#16120e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold)}
+.logo svg{width:30px;height:30px;flex:none}
+.logo b{font:italic 600 28px/1 "Cormorant Garamond",Georgia,serif}
+.logo small{display:block;font:400 11px/1 Jost,sans-serif;letter-spacing:.2em;margin-top:2px}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:99px;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+nav .cta{background:var(--btn);color:var(--btnInk)}
+@media(max-width:640px){nav a:not(.cta){display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:500}
+.hero h1 i{color:var(--gold)}
+.hero p{font-size:17px;color:var(--soft);max-width:30em;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:99px;font:400 15px Jost,sans-serif;text-decoration:none;border:1px solid var(--btn);background:var(--btn);color:var(--btnInk);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--gold2)}
+.btn:focus-visible,.chip:focus-visible,nav a:focus-visible,.card a:focus-visible,.dot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.stage{aspect-ratio:5/4;border-radius:28px;overflow:hidden;background:linear-gradient(150deg,var(--ros2),var(--ros) 55%,light-dark(#f1d3ca,#3a2a25))}
+.stage svg{width:100%;height:100%}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div{font-size:14px;color:var(--soft)}
+.facts b{display:block;font:600 22px/1.2 "Cormorant Garamond",serif;color:var(--ink)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stage{order:-1;aspect-ratio:4/3}}
+
+/* catalog */
+#colecao{background:var(--ros2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(34px,4vw,48px);font-weight:500}
+.head p{margin:8px 0 0;color:var(--soft)}
+.filters{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 15px Jost,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,230px),1fr));gap:clamp(14px,2vw,24px)}
+.card{background:var(--bg);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.pic{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 38%,var(--ros2),var(--ros) 75%)}
+.pic svg,.pic img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;font-size:13px;padding:4px 12px;border-radius:99px;background:var(--bg);color:var(--gold)}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.info h3{font-size:clamp(20px,4vw,24px);font-weight:600}
+.fin{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);min-height:28px}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;flex:none}
+.dot[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold)}
+.dot.dourado{background:linear-gradient(135deg,#f6dd98,#c8963e 55%,#9a6b25)}
+.dot.rodio{background:linear-gradient(135deg,#ffffff,#cfd4da 55%,#8f969f)}
+.card .btn{margin-top:auto;min-height:44px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:40px}
+.note{font-size:13px;color:var(--soft);margin-top:20px}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:32px}
+.steps div{border-top:1px solid var(--gold2);padding-top:20px}
+.steps svg{width:34px;height:34px;color:var(--gold)}
+.steps h3{font-size:26px;margin:14px 0 6px}
+.steps p{margin:0;color:var(--soft)}
+@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.split h2,#como h2{font-size:clamp(32px,4vw,44px);font-weight:500}
+.split p{color:var(--soft);font-size:17px}
+ul.care{list-style:none;padding:0;margin:20px 0 0}
+ul.care li{padding:14px 0 14px 28px;border-bottom:1px solid var(--line);position:relative}
+ul.care li::before{content:"";position:absolute;left:4px;top:22px;width:9px;height:9px;transform:rotate(45deg);background:var(--gold2)}
+#sobre{background:var(--ros)}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer p{margin:0;color:var(--soft);font-size:14px}
+footer .links{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a8"/><stop offset=".45" stop-color="#d9a84c"/><stop offset="1" stop-color="#94631f"/></linearGradient>
+<linearGradient id="rd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfd4da"/><stop offset="1" stop-color="#868d97"/></linearGradient>
+<radialGradient id="pl" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f3ebe2"/><stop offset="1" stop-color="#cbbcab"/></radialGradient>
+<radialGradient id="st" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef2f6"/><stop offset="1" stop-color="#b9c2cc"/></radialGradient>
+<radialGradient id="yt" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6c4"/><stop offset=".55" stop-color="#f6c533"/><stop offset="1" stop-color="#c98d0c"/></radialGradient>
+<radialGradient id="mp" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1ede6"/><stop offset="1" stop-color="#d6cfc4"/></radialGradient>
+</defs>
+</svg>
+
+<header>
+<div class="wrap">
+<a class="logo" href="#topo" aria-label="Fabi Semijoias, início">
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 15 13 8h14l5 7-12 17z"/><path d="M8 15h24M13 8l3 7 4-7 4 7 3-7M16 15l4 17 4-17"/></svg>
+<span><b>Fabi</b><small>SEMIJOIAS</small></span>
+</a>
+<nav>
+<a href="#colecao">Coleção</a>
+<a href="#como">Como pedir</a>
+<a href="#cuidados">Cuidados</a>
+<a class="cta" href="#colecao">Ver peças</a>
+</nav>
+</div>
+</header>
+
+<main id="topo">
+<section class="band">
+<div class="wrap hero">
+<div>
+<h1>Semijoias delicadas, em <i>banho dourado</i> e ródio branco.</h1>
+<p>Peças escolhidas a dedo pela Fabi, em poucas unidades de cada modelo. Viu uma que é a sua cara? Chame a gente e a mensagem já vai pronta.</p>
+<div class="btns">
+<a class="btn" href="#colecao">Ver a coleção</a>
+<a class="btn ghost" id="heroMsg" href="https://ig.me/m/semijoiasfabi" target="_blank" rel="noopener">Falar com a Fabi</a>
+</div>
+<div class="facts">
+<div><b id="nPecas">27 modelos</b>na vitrine</div>
+<div><b>2 acabamentos</b>dourado e ródio branco</div>
+<div><b>Pedido direto</b>por mensagem</div>
+</div>
+</div>
+<div class="stage" aria-hidden="true">
+<svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+<path d="M0 0h260C190 70 120 90 0 110z" fill="#fff" opacity=".35"/>
+<path d="M500 250c-90 20-160 80-190 150h190z" fill="#fff" opacity=".28"/>
+<path d="M340 0c-20 60-10 120 60 170 40 28 80 40 100 40V0z" fill="#f0c9bf" opacity=".45"/>
+<g id="sprig"></g>
+<g transform="translate(250 205)">
+<ellipse cx="-62" cy="160" rx="54" ry="9" fill="#000" opacity=".07"/>
+<ellipse cx="62" cy="160" rx="54" ry="9" fill="#000" opacity=".07"/>
+<g id="heroL"></g><g id="heroR"></g>
+</g>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="band" id="colecao">
+<div class="wrap">
+<div class="head">
+<div>
+<h2>Coleção</h2>
+<p id="count">Mostrando todas as peças</p>
+</div>
+<div class="filters">
+<div class="row" id="fTipo" role="group" aria-label="Filtrar por tipo"></div>
+<div class="row" id="fFin" role="group" aria-label="Filtrar por acabamento"></div>
+</div>
+</div>
+<div class="grid" id="grid"></div>
+<p class="note">Imagens ilustrativas enquanto as fotos das peças não entram no site. Os selos “Peça única” e “Sob encomenda” são exemplos.</p>
+</div>
+</section>
+
+<section class="band" id="como">
+<div class="wrap">
+<h2>Como pedir</h2>
+<div class="steps">
+<div>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 9 8.5 4h7L19 9l-7 11z"/><path d="M5 9h14"/></svg>
+<h3>Escolha a peça</h3>
+<p>Filtre por tipo ou acabamento. Nos modelos que existem nos dois banhos, toque na cor que preferir.</p>
+</div>
+<div>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 18.5 5.2 15A8 8 0 1 1 9 18.8z"/></svg>
+<h3>Mande a mensagem</h3>
+<p>O botão “Quero esta” abre a conversa com o nome da peça e o acabamento já escritos.</p>
+</div>
+<div>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+<h3>Combine a entrega</h3>
+<p>A Fabi confirma se a peça está disponível, o valor e a forma de entrega ou retirada.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="sobre">
+<div class="wrap split">
+<div>
+<h2>Moda, beleza e autoestima</h2>
+<p>A Fabi Semijoias é uma vitrine pequena e cuidada: poucos modelos de cada vez, fotografados um a um e escolhidos para acompanhar o dia a dia, do trabalho ao jantar.</p>
+<p>Acompanhe as novidades no Instagram, onde cada peça nova aparece primeiro.</p>
+<div class="btns"><a class="btn ghost" href="https://www.instagram.com/semijoiasfabi/" target="_blank" rel="noopener">@semijoiasfabi</a></div>
+</div>
+<div id="cuidados">
+<h2>Cuidados com a sua peça</h2>
+<ul class="care">
+<li>Coloque a semijoia por último, depois de perfume, creme e maquiagem.</li>
+<li>Tire antes de banho, piscina, mar e atividade física.</li>
+<li>Limpe com flanela macia e seca depois de usar.</li>
+<li>Guarde cada peça separada, em saquinho ou caixinha, longe da umidade.</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<a class="logo" href="#topo" aria-label="Voltar ao topo">
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 15 13 8h14l5 7-12 17z"/><path d="M8 15h24M13 8l3 7 4-7 4 7 3-7M16 15l4 17 4-17"/></svg>
+<span><b>Fabi</b><small>SEMIJOIAS</small></span>
+</a>
+<div class="links">
+<a class="btn ghost" href="https://www.instagram.com/semijoiasfabi/" target="_blank" rel="noopener">Instagram</a>
+<a class="btn ghost" href="https://linktr.ee/semijoias_fabi" target="_blank" rel="noopener">Todos os links</a>
+<a class="btn" id="footMsg" href="https://ig.me/m/semijoiasfabi" target="_blank" rel="noopener">Falar com a Fabi</a>
+</div>
+<p id="foneTxt" style="flex-basis:100%"></p>
+</div>
+</footer>
+
+<script>
+{
+/* ======== CONFIGURAÇÃO: troque aqui ========
+   WHATSAPP: só números, com 55 + DDD. Ex.: '5517999998888'.
+   Enquanto estiver vazio, os botões abrem o Direct do Instagram. */
+const WHATSAPP = '';
+const INSTAGRAM = 'semijoiasfabi';
+
+/* ======== PRODUTOS ========
+   tipo: brinco | argola | colar   (colar inclui pulseira)
+   fins: 'dourado' e/ou 'rodio'
+   arte: desenho usado enquanto não há foto
+   foto: caminho da foto real, ex.: 'fotos/brinco-flor.jpg' (deixe '' para usar o desenho)
+   selo: '' | 'Peça única' | 'Sob encomenda' | 'Esgotado' */
+const P = [
+ {n:'Brinco Flor Pérola',tipo:'brinco',fins:['dourado'],arte:'florPerola',foto:'',selo:''},
+ {n:'Brinco Flor',tipo:'brinco',fins:['rodio'],arte:'flor',foto:'',selo:''},
+ {n:'Brinco Pérola Luxo',tipo:'brinco',fins:['rodio'],arte:'perola',foto:'',selo:'Peça única'},
+ {n:'Brinco Círculo Triplo',tipo:'brinco',fins:['dourado'],arte:'circulo',foto:'',selo:''},
+ {n:'Brinco Abelha',tipo:'brinco',fins:['dourado','rodio'],arte:'abelha',foto:'',selo:''},
+ {n:'Brinco Pérola Dupla',tipo:'brinco',fins:['dourado'],arte:'perolaDupla',foto:'',selo:''},
+ {n:'Brinco Navete',tipo:'brinco',fins:['rodio'],arte:'navete',foto:'',selo:''},
+ {n:'Brinco Curvas',tipo:'argola',fins:['dourado'],arte:'curvas',foto:'',selo:''},
+ {n:'Brinco Duo Pavê',tipo:'argola',fins:['dourado'],arte:'duo',foto:'',selo:''},
+ {n:'Argola Pavê',tipo:'argola',fins:['dourado'],arte:'argolaPave',foto:'',selo:'Sob encomenda'},
+ {n:'Brinco Meia Lua',tipo:'brinco',fins:['rodio'],arte:'meiaLua',foto:'',selo:''},
+ {n:'Brinco Enlace',tipo:'brinco',fins:['dourado'],arte:'enlace',foto:'',selo:''},
+ {n:'Brinco Orgânico',tipo:'brinco',fins:['dourado'],arte:'organico',foto:'',selo:''},
+ {n:'Brinco Trio Gota',tipo:'brinco',fins:['rodio'],arte:'trioGota',foto:'',selo:''},
+ {n:'Brinco Pavê',tipo:'brinco',fins:['dourado'],arte:'pave',foto:'',selo:''},
+ {n:'Brinco Coração',tipo:'brinco',fins:['rodio'],arte:'coracao',foto:'',selo:''},
+ {n:'Piercing Fake',tipo:'argola',fins:['rodio'],arte:'piercing',foto:'',selo:''},
+ {n:'Colar Elegance',tipo:'colar',fins:['dourado'],arte:'colar',foto:'',selo:'Peça única'},
+ {n:'Brinco Oval',tipo:'brinco',fins:['dourado'],arte:'oval',foto:'',selo:''},
+ {n:'Brinco Gota',tipo:'brinco',fins:['rodio'],arte:'gota',foto:'',selo:''},
+ {n:'Brinco Pena',tipo:'brinco',fins:['rodio'],arte:'pena',foto:'',selo:''},
+ {n:'Brinco Argola',tipo:'argola',fins:['rodio','dourado'],arte:'argola',foto:'',selo:''},
+ {n:'Brinco Madrepérola',tipo:'brinco',fins:['rodio'],arte:'madre',foto:'',selo:''},
+ {n:'Brinco Argola Tripla',tipo:'argola',fins:['rodio'],arte:'tripla',foto:'',selo:''},
+ {n:'Brinco Nó',tipo:'brinco',fins:['dourado'],arte:'no',foto:'',selo:''},
+ {n:'Brinco Borboleta',tipo:'brinco',fins:['dourado'],arte:'borboleta',foto:'',selo:''},
+ {n:'Pulseira Escamas',tipo:'colar',fins:['rodio'],arte:'pulseira',foto:'',selo:''}
+];
+
+const FIN = {dourado:'Banho dourado',rodio:'Banho de ródio branco'};
+const TIPOS = [['todos','Todas'],['brinco','Brincos'],['argola','Argolas'],['colar','Colares e pulseiras']];
+const FINS = [['todos','Todos os banhos'],['dourado','Dourado'],['rodio','Ródio branco']];
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+/* ======== desenhos das peças ======== */
+const pearl=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#pl)"/><ellipse cx="${x-r*.35}" cy="${y-r*.4}" rx="${r*.28}" ry="${r*.18}" fill="#fff" opacity=".85"/>`;
+const gem=(x,y,r,m,f='url(#st)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${m}" stroke-width="${Math.max(1.5,r*.28)}"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.22}" fill="#fff"/>`;
+const ring=(x,y,r,a0,a1,n)=>{let s=[];for(let i=0;i<n;i++){const a=(a0+(a1-a0)*i/(n-1))*Math.PI/180;s.push([x+r*Math.cos(a),y+r*Math.sin(a)])}return s};
+const drop=(x,y,w,h)=>`M${x} ${y}C${x+w} ${y+h*.45} ${x+w} ${y+h} ${x} ${y+h}C${x-w} ${y+h} ${x-w} ${y+h*.45} ${x} ${y}z`;
+const stud=(x,y,m)=>`<circle cx="${x}" cy="${y}" r="6" fill="${m}"/>`;
+
+const A = {
+ perola:(x,m)=>`<rect x="${x-22}" y="38" width="44" height="44" rx="12" fill="${m}"/>${gem(x,60,13,m)}${ring(x,60,18,0,330,12).map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.4" fill="#fff"/>`).join('')}${pearl(x,120,32)}`,
+ perolaDupla:(x,m)=>`${ring(x,62,23,0,345,24).map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.4" fill="${m}"/>`).join('')}${pearl(x,62,18)}<rect x="${x-4}" y="84" width="8" height="12" fill="${m}"/>${ring(x,124,28,0,348,28).map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.6" fill="${m}"/>`).join('')}${pearl(x,124,23)}`,
+ flor:(x,m)=>ring(x,96,21,-90,210,6).map(([a,b])=>gem(a,b,11,m)).join('')+gem(x,96,9,m),
+ florPerola:(x,m)=>`<circle cx="${x}" cy="76" r="38" fill="${m}"/>${ring(x,76,38,0,345,24).map(([a,b])=>`<line x1="${x}" y1="76" x2="${a}" y2="${b}" stroke="#7a5418" stroke-opacity=".25"/>`).join('')}<circle cx="${x}" cy="76" r="8" fill="${m}" stroke="#fff" stroke-opacity=".6"/><line x1="${x}" y1="112" x2="${x}" y2="140" stroke="${m}" stroke-width="2.5"/>${pearl(x,150,11)}`,
+ argola:(x,m)=>`<circle cx="${x}" cy="100" r="36" fill="none" stroke="${m}" stroke-width="13"/><path d="M${x-30} 80a36 36 0 0 1 26-15" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>`,
+ argolaPave:(x,m)=>`<circle cx="${x}" cy="100" r="34" fill="none" stroke="${m}" stroke-width="20"/>${ring(x,100,34,100,440,26).map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.2" fill="url(#st)"/>`).join('')}`,
+ circulo:(x,m)=>`<circle cx="${x}" cy="88" r="36" fill="none" stroke="${m}" stroke-width="9"/>${ring(x,88,36,0,355,30).map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.6" fill="url(#st)"/>`).join('')}${[-14,0,14].map(d=>`<rect x="${x+d-5}" y="114" width="10" height="26" rx="5" fill="${m}"/>`).join('')}`,
+ tripla:(x,m)=>[-9,0,9].map(d=>`<path d="M${x+d+6} 66a30 36 0 1 0 0 72" fill="none" stroke="${m}" stroke-width="6" stroke-linecap="round"/>`).join(''),
+ curvas:(x,m)=>`<path d="M${x-18} 58c26-8 44 14 34 40s-20 26-6 46" fill="none" stroke="${m}" stroke-width="20" stroke-linecap="round"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${x-14+i*5} ${60+i*13}l10 2" stroke="#7a5418" stroke-opacity=".3"/>`).join('')}`,
+ duo:(x,m)=>`<rect x="${x-24}" y="58" width="22" height="84" rx="11" fill="${m}"/><rect x="${x+2}" y="58" width="22" height="84" rx="11" fill="${m}"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${x+9}" cy="${66+i*8.5}" r="2.6" fill="url(#st)"/><circle cx="${x+17}" cy="${66+i*8.5}" r="2.6" fill="url(#st)"/>`).join('')}`,
+ piercing:(x,m)=>`<circle cx="${x}" cy="100" r="44" fill="none" stroke="${m}" stroke-width="24"/>${[0,1,2].map(k=>ring(x,100,36+k*8,95,265,13).map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3" fill="url(#st)"/>`).join('')).join('')}`,
+ gota:(x,m)=>`${stud(x,52,m)}<path d="${drop(x,60,30,82)}" fill="url(#st)" stroke="${m}" stroke-width="4"/><path d="M${x} 72l-12 38 12 22 12-22z" fill="#fff" opacity=".55"/>`,
+ trioGota:(x,m)=>[44,82,120].map(y=>`<path d="${drop(x,y,13,34)}" fill="url(#st)" stroke="${m}" stroke-width="3"/>`).join(''),
+ navete:(x,m)=>`<path d="M${x} 40C${x+46} 80 ${x+46} 124 ${x} 164C${x-46} 124 ${x-46} 80 ${x} 40z" fill="${m}"/><path d="M${x} 56C${x+30} 86 ${x+30} 118 ${x} 148C${x-30} 118 ${x-30} 86 ${x} 56z" fill="url(#st)"/><path d="M${x} 66v72M${x-18} 102h36" stroke="#fff" stroke-width="2"/>`,
+ oval:(x,m)=>`<ellipse cx="${x}" cy="100" rx="30" ry="40" fill="${m}"/><ellipse cx="${x}" cy="100" rx="24" ry="33" fill="url(#st)"/><ellipse cx="${x-8}" cy="86" rx="7" ry="10" fill="#fff" opacity=".8"/>`,
+ coracao:(x,m)=>`<path d="M${x} 136C${x-50} 104 ${x-42} 56 ${x-18} 60c10 1 16 8 18 16 2-8 8-15 18-16 24-4 32 44-18 76z" fill="url(#yt)" stroke="${m}" stroke-width="4"/><ellipse cx="${x-16}" cy="80" rx="8" ry="5" fill="#fff" opacity=".7"/>`,
+ meiaLua:(x,m)=>`<path d="M${x+6} 44C${x-40} 64 ${x-40} 134 ${x+6} 156C${x-14} 128 ${x-14} 72 ${x+6} 44z" fill="${m}"/>${ring(x+40,100,52,150,210,8).map(([a,b])=>`<circle cx="${a+2}" cy="${b}" r="4.6" fill="url(#st)" stroke="${m}"/>`).join('')}`,
+ abelha:(x,m)=>`<ellipse cx="${x-20}" cy="86" rx="20" ry="13" fill="url(#st)" stroke="${m}" stroke-width="3" transform="rotate(-25 ${x-20} 86)"/><ellipse cx="${x+20}" cy="86" rx="20" ry="13" fill="url(#st)" stroke="${m}" stroke-width="3" transform="rotate(25 ${x+20} 86)"/><circle cx="${x}" cy="72" r="9" fill="${m}"/><ellipse cx="${x}" cy="110" rx="14" ry="24" fill="${m}"/>${[100,110,120].map(y=>`<path d="M${x-13} ${y}h26" stroke="#5c4020" stroke-opacity=".35" stroke-width="3"/>`).join('')}`,
+ borboleta:(x,m)=>`<g fill="none" stroke="${m}" stroke-width="5"><path d="M${x} 96C${x-10} 60 ${x-44} 50 ${x-40} 80s30 16 40 16z"/><path d="M${x} 96C${x+10} 60 ${x+44} 50 ${x+40} 80s-30 16-40 16z"/><path d="M${x} 100c-8 16-30 30-30 14s22-14 30-14z"/><path d="M${x} 100c8 16 30 30 30 14s-22-14-30-14z"/></g>${gem(x,98,6,m)}`,
+ pena:(x,m)=>[-22,0,22].map(r=>`<g transform="rotate(${r} ${x} 150)"><path d="M${x} 150C${x-18} 120 ${x-14} 70 ${x} 46C${x+14} 70 ${x+18} 120 ${x} 150z" fill="${m}"/><path d="M${x} 146V54" stroke="#fff" stroke-opacity=".6"/></g>`).join(''),
+ no:(x,m)=>`<circle cx="${x-10}" cy="92" r="22" fill="none" stroke="${m}" stroke-width="13"/><circle cx="${x+10}" cy="108" r="22" fill="none" stroke="${m}" stroke-width="13"/>${ring(x+10,108,22,180,300,6).map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.6" fill="url(#st)"/>`).join('')}`,
+ enlace:(x,m)=>`<rect x="${x-30}" y="52" width="60" height="96" rx="24" fill="${m}"/>${[0,1,2].map(i=>`<path d="M${x-30} ${78+i*26}l60-20" stroke="url(#st)" stroke-width="9"/><path d="M${x-30} ${78+i*26}l60-20" stroke="#fff" stroke-width="2" stroke-dasharray="2 4"/>`).join('')}`,
+ organico:(x,m)=>`<path d="M${x-6} 48c30-6 40 24 28 50-8 18 6 30 0 46-10 22-50 18-50-16 0-22 10-30 4-48-4-14 6-30 18-32z" fill="${m}"/><path d="M${x-14} 60c-6 10-2 22 0 30" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6" fill="none"/>`,
+ pave:(x,m)=>`<path d="M${x-14} 44a14 40 0 0 1 14 40v28" fill="none" stroke="${m}" stroke-width="14" stroke-linecap="round"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${x-8+Math.min(i,3)*3}" cy="${50+i*10}" r="2.6" fill="url(#st)"/>`).join('')}<line x1="${x}" y1="114" x2="${x}" y2="128" stroke="${m}" stroke-width="2"/>${gem(x,136,8,m)}`,
+ madre:(x,m)=>`<path d="M${x-8} 50c-26 10-30 44-14 58" fill="none" stroke="${m}" stroke-width="7" stroke-linecap="round"/>${stud(x-8,50,m)}<path d="M${x-22} 104c10-10 46-12 48 10 2 26-30 40-40 30-8-8 4-18-8-40z" fill="url(#mp)" stroke="${m}" stroke-width="3"/>`,
+ colar:(x,m)=>{const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push([20*(1-t)**2+2*(1-t)*t*120+t*t*220,20*(1-t)**2+2*(1-t)*t*230+t*t*20])}
+   return `<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${m}" stroke-width="2.4"/>${[8,16,20,24,32].map(i=>`<rect x="${pts[i][0]-5}" y="${pts[i][1]-4}" width="10" height="8" rx="2" fill="${i===20?'url(#st)':m}" stroke="${m}"/>`).join('')}`},
+ pulseira:(x,m)=>`<ellipse cx="120" cy="104" rx="84" ry="44" fill="none" stroke="${m}" stroke-width="14"/><ellipse cx="120" cy="104" rx="84" ry="44" fill="none" stroke="#5c6670" stroke-opacity=".35" stroke-width="10" stroke-dasharray="3 7"/>`
+};
+const SINGLE = new Set(['colar','pulseira','piercing']);
+const art = (k,fin) => {
+ const m = fin==='dourado'?'url(#gd)':'url(#rd)';
+ const sh = x=>`<ellipse cx="${x}" cy="178" rx="${SINGLE.has(k)?60:30}" ry="5" fill="#000" opacity=".07"/>`;
+ const body = SINGLE.has(k) ? sh(120)+A[k](120,m) : sh(74)+sh(166)+A[k](74,m)+A[k](166,m);
+ return `<svg viewBox="0 0 240 200" role="img" aria-label="Ilustração da peça">${body}</svg>`;
+};
+
+/* ======== hero ======== */
+$('heroL').innerHTML = `<g transform="translate(-62 -100) scale(1.45) translate(-74 -40)">${A.florPerola(74,'url(#gd)')}</g>`;
+$('heroR').innerHTML = `<g transform="translate(62 -100) scale(1.45) translate(-74 -40)">${A.florPerola(74,'url(#gd)')}</g>`;
+$('sprig').innerHTML = [[40,40,10],[70,24,7],[22,74,8],[96,50,6],[54,92,6],[120,22,5],[30,120,5],[440,330,9],[470,300,7],[410,360,6],[476,360,5]]
+ .map(([x,y,r])=>pearl(x,y,r)).join('');
+
+/* ======== links ======== */
+const link = txt => WHATSAPP
+ ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`
+ : `https://ig.me/m/${INSTAGRAM}`;
+const geral = 'Olá, Fabi! Vim pelo site e queria conhecer as peças disponíveis.';
+$('heroMsg').href = link(geral); $('footMsg').href = link(geral);
+$('foneTxt').textContent = WHATSAPP
+ ? `WhatsApp: +${WHATSAPP.slice(0,2)} (${WHATSAPP.slice(2,4)}) ${WHATSAPP.slice(4,-4)}-${WHATSAPP.slice(-4)} · Instagram @${INSTAGRAM}`
+ : `Instagram @${INSTAGRAM}`;
+$('nPecas').textContent = `${P.length} modelos`;
+
+/* ======== vitrine ======== */
+let fT='todos', fF='todos';
+const pick = P.map(p=>p.fins[0]);
+const chips = (el,list,get,set) => {
+ el.innerHTML = list.map(([v,l])=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${get()===v}">${l}</button>`).join('');
+ el.onclick = e => {const b=e.target.closest('.chip'); if(!b) return; set(b.dataset.v); el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===b.dataset.v)); draw()};
+};
+chips($('fTipo'),TIPOS,()=>fT,v=>fT=v);
+chips($('fFin'),FINS,()=>fF,v=>{fF=v;if(v!=='todos')P.forEach((p,i)=>{if(p.fins.includes(v))pick[i]=v})});
+
+const card = (p,i) => {
+ const f = pick[i];
+ const msg = `Olá, Fabi! Vi no site e tenho interesse no ${p.n} (${FIN[f].toLowerCase()}). Está disponível?`;
+ const pic = p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.n)}, ${FIN[f].toLowerCase()}" loading="lazy">` : art(p.arte,f);
+ const dots = p.fins.map(x=>`<button type="button" class="dot ${x}" data-i="${i}" data-f="${x}" aria-pressed="${x===f}" aria-label="${FIN[x]}" title="${FIN[x]}"></button>`).join('');
+ return `<article class="card">
+  <div class="pic">${pic}${p.selo?`<span class="tag">${esc(p.selo)}</span>`:''}</div>
+  <div class="info">
+   <h3>${esc(p.n)}</h3>
+   <div class="fin">${dots}<span>${FIN[f]}</span></div>
+   <a class="btn" href="${link(msg)}" target="_blank" rel="noopener">Quero esta</a>
+  </div></article>`;
+};
+const draw = () => {
+ const list = P.map((p,i)=>[p,i]).filter(([p])=>(fT==='todos'||p.tipo===fT)&&(fF==='todos'||p.fins.includes(fF)));
+ $('grid').innerHTML = list.length ? list.map(([p,i])=>card(p,i)).join('') : '<p class="empty">Nenhuma peça com esse filtro por enquanto.</p>';
+ $('count').textContent = list.length===P.length ? `${P.length} peças na vitrine` : `${list.length} de ${P.length} peças`;
+};
+$('grid').addEventListener('click', e => {
+ const d = e.target.closest('.dot'); if(!d) return;
+ pick[+d.dataset.i] = d.dataset.f; draw();
+ const again = $('grid').querySelector(`.dot[data-i="${d.dataset.i}"][data-f="${d.dataset.f}"]`); again&&again.focus();
+});
+draw();
+}
+</script>
+</body>
+</html>
