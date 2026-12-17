@@ -136,6 +136,71 @@ ol.care li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;paddi
 ol.care li:first-child{border-top:1px solid var(--line)}
 ol.care li::before{content:"0" counter(c);font:italic 400 20px/1.4 var(--serif);color:var(--gold)}
 
+
+/* página da peça */
+.pic>a{position:absolute;inset:0;z-index:1}
+.info h3 a{text-decoration:none}
+.info h3 a:hover{color:var(--gold)}
+#peca[hidden],main[hidden]{display:none}
+#peca{padding-block:clamp(28px,4vw,56px) clamp(56px,8vw,110px)}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin:0 0 28px}
+.crumbs a{text-decoration:none;color:var(--soft);padding:8px 0}
+.crumbs a:hover{color:var(--ink)}
+.pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:860px){.pd{grid-template-columns:minmax(0,1fr)}}
+.stage2{position:relative;aspect-ratio:1;background:var(--tile);overflow:hidden;cursor:zoom-in;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage2 img{width:100%;height:100%;object-fit:contain;padding:5%;mix-blend-mode:multiply;transition:transform .25s ease;transform-origin:50% 50%;-webkit-user-drag:none}
+.stage2 img.cover{object-fit:cover;padding:0;mix-blend-mode:normal}
+.stage2.zoom{cursor:zoom-out;touch-action:none}
+.stage2.zoom img{transform:scale(2.6)}
+.lens{position:absolute;z-index:2;width:200px;height:200px;border-radius:50%;border:1px solid var(--gold-l);outline:4px solid rgba(255,255,255,.6);box-shadow:0 10px 30px rgba(30,26,22,.22);pointer-events:none;background-repeat:no-repeat;background-color:var(--tile);background-blend-mode:multiply;display:none}
+.stage2.lensing .lens{display:block}
+.zbtn{position:absolute;z-index:3;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.zbtn svg{width:20px;height:20px}
+.zbtn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.zhint{position:absolute;z-index:3;left:14px;bottom:14px;font:400 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);background:color-mix(in srgb,var(--paper) 85%,transparent);padding:8px 10px;pointer-events:none}
+.arrows{position:absolute;z-index:3;inset:50% 10px auto;display:flex;justify-content:space-between;pointer-events:none;transform:translateY(-50%)}
+.arrows button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 90%,transparent);cursor:pointer;font:400 18px/1 var(--sans);color:var(--ink)}
+.stage2.zoom .arrows,.stage2.zoom .zhint{display:none}
+.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:none;width:78px;height:78px;padding:0;border:1px solid var(--line);background:var(--tile);cursor:pointer;overflow:hidden}
+.thumbs button[aria-pressed=true]{border-color:var(--gold);outline:1px solid var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.pinfo{position:sticky;top:100px}
+@media(max-width:860px){.pinfo{position:static}}
+.pinfo h1{font-size:clamp(38px,4.6vw,58px);margin:0 0 6px}
+.pinfo .sel{display:inline-block;font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-l);padding:7px 12px;margin:4px 0 8px}
+.pinfo .lead{color:var(--soft);font-size:17px;margin:14px 0 26px}
+.bh{font:400 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin:0 0 12px}
+.banhos{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.banhos button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font:italic 400 18px/1 var(--serif);color:var(--ink)}
+.banhos button[aria-pressed=true]{border-color:var(--ink)}
+.banhos i{width:18px;height:18px;border-radius:50%}
+.banhos i.dourado{background:linear-gradient(135deg,#ecd49a,#b98f45)}
+.banhos i.rodio{background:linear-gradient(135deg,#f4f5f7,#a4aab2)}
+.pbtns{display:grid;gap:10px}
+.pbtns .btn{width:100%;min-height:56px}
+.wa{display:inline-flex;gap:12px}
+.wa svg{width:18px;height:18px}
+.shared{font-size:13px;color:var(--gold);min-height:20px;margin:6px 0 0;overflow-wrap:anywhere}
+dl.spec{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;margin:30px 0 0;padding:22px 0;border-block:1px solid var(--line);font-size:15px}
+dl.spec dt{color:var(--soft);font:400 11px/1.9 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+dl.spec dd{margin:0}
+details.acc{border-bottom:1px solid var(--line)}
+details.acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;font:500 21px/1.2 var(--serif)}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font:300 24px/1 var(--sans);color:var(--gold)}
+details.acc[open] summary::after{content:"–"}
+details.acc ul,details.acc ol{margin:0 0 18px;padding-left:20px;color:var(--soft)}
+details.acc li{margin:6px 0}
+.pnav{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(40px,6vw,72px);padding-top:22px;border-top:1px solid var(--line)}
+.pnav a{text-decoration:none;display:flex;flex-direction:column;gap:6px;max-width:45%}
+.pnav a span{font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.pnav a b{font:500 clamp(18px,2.2vw,24px)/1.15 var(--serif)}
+.pnav a:last-child{text-align:right;margin-left:auto}
+.rel{margin-top:clamp(56px,8vw,96px)}
+.rel h2{font-size:clamp(32px,3.6vw,44px);text-align:center;margin-bottom:36px}
+
 footer{background:var(--ink);color:#d8cfc0}
 footer .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding-block:72px 40px}
 footer .logo{color:#fbf8f3}
@@ -254,6 +319,8 @@ footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;fo
 </section>
 </main>
 
+<section id="peca" class="wrap" hidden aria-live="polite"></section>
+
 <footer>
 <div class="wrap">
 <a class="logo" href="#topo" aria-label="Voltar ao topo"><b>Fabi</b><small>SEMIJOIAS</small></a>
@@ -282,33 +349,33 @@ const INSTAGRAM = 'semijoiasfabi';
    foto: caminho da foto real, ex.: 'fotos/brinco-flor.jpg' (deixe '' para usar o desenho)
    selo: '' | 'Peça única' | 'Sob encomenda' | 'Esgotado' */
 const P = [
- {n:'Brinco Flor Pérola',tipo:'brinco',fins:['dourado'],arte:'florPerola',foto:'fotos/brinco-flor-perola.jpg',selo:''},
- {n:'Brinco Flor',tipo:'brinco',fins:['rodio'],arte:'flor',foto:'fotos/brinco-flor.jpg',selo:''},
- {n:'Brinco Pérola Luxo',tipo:'brinco',fins:['rodio'],arte:'perola',foto:'fotos/brinco-perola-luxo.jpg',selo:'Peça única'},
- {n:'Brinco Círculo Triplo',tipo:'brinco',fins:['dourado'],arte:'circulo',foto:'fotos/brinco-circulo-triplo.jpg',selo:''},
- {n:'Brinco Abelha',tipo:'brinco',fins:['dourado','rodio'],arte:'abelha',foto:'fotos/brinco-abelha.jpg',selo:''},
- {n:'Brinco Pérola Dupla',tipo:'brinco',fins:['dourado'],arte:'perolaDupla',foto:'fotos/brinco-perola-dupla.jpg',selo:''},
- {n:'Brinco Navete',tipo:'brinco',fins:['rodio'],arte:'navete',foto:'fotos/brinco-navete.jpg',selo:''},
- {n:'Brinco Curvas',tipo:'argola',fins:['dourado'],arte:'curvas',foto:'fotos/brinco-curvas.jpg',selo:''},
- {n:'Brinco Duo Pavê',tipo:'argola',fins:['dourado'],arte:'duo',foto:'fotos/brinco-duo-pave.jpg',selo:''},
- {n:'Argola Pavê',tipo:'argola',fins:['dourado'],arte:'argolaPave',foto:'fotos/argola-pave.jpg',selo:'Sob encomenda'},
- {n:'Brinco Meia Lua',tipo:'brinco',fins:['rodio'],arte:'meiaLua',foto:'fotos/brinco-meia-lua.jpg',selo:''},
- {n:'Brinco Enlace',tipo:'brinco',fins:['dourado'],arte:'enlace',foto:'fotos/brinco-enlace.jpg',selo:''},
- {n:'Brinco Orgânico',tipo:'brinco',fins:['dourado'],arte:'organico',foto:'fotos/brinco-organico.jpg',selo:''},
- {n:'Brinco Trio Gota',tipo:'brinco',fins:['rodio'],arte:'trioGota',foto:'fotos/brinco-trio-gota.jpg',selo:''},
- {n:'Brinco Pavê',tipo:'brinco',fins:['dourado'],arte:'pave',foto:'fotos/brinco-pave.jpg',selo:''},
- {n:'Brinco Coração',tipo:'brinco',fins:['rodio'],arte:'coracao',foto:'fotos/brinco-coracao.jpg',selo:''},
- {n:'Piercing Fake',tipo:'argola',fins:['rodio'],arte:'piercing',foto:'fotos/piercing-fake.jpg',selo:''},
- {n:'Colar Elegance',tipo:'colar',fins:['dourado'],arte:'colar',foto:'fotos/colar-elegance.jpg',selo:'Peça única'},
- {n:'Brinco Oval',tipo:'brinco',fins:['dourado'],arte:'oval',foto:'fotos/brinco-oval.jpg',selo:''},
- {n:'Brinco Gota',tipo:'brinco',fins:['rodio'],arte:'gota',foto:'fotos/brinco-gota.jpg',selo:''},
- {n:'Brinco Pena',tipo:'brinco',fins:['rodio'],arte:'pena',foto:'fotos/brinco-pena.jpg',selo:''},
- {n:'Brinco Argola',tipo:'argola',fins:['rodio','dourado'],arte:'argola',foto:'fotos/brinco-argola.jpg',selo:''},
- {n:'Brinco Madrepérola',tipo:'brinco',fins:['rodio'],arte:'madre',foto:'fotos/brinco-madreperola.jpg',selo:''},
- {n:'Brinco Argola Tripla',tipo:'argola',fins:['rodio'],arte:'tripla',foto:'fotos/brinco-argola-tripla.jpg',selo:''},
- {n:'Brinco Nó',tipo:'brinco',fins:['dourado'],arte:'no',foto:'fotos/brinco-no.jpg',selo:''},
- {n:'Brinco Borboleta',tipo:'brinco',fins:['dourado'],arte:'borboleta',foto:'fotos/brinco-borboleta.jpg',selo:''},
- {n:'Pulseira Escamas',tipo:'colar',fins:['rodio'],arte:'pulseira',foto:'fotos/pulseira-escamas.jpg',selo:''}
+ {n:'Brinco Flor Pérola',tipo:'brinco',fins:['dourado'],arte:'florPerola',foto:'fotos/brinco-flor-perola.jpg',selo:'',mais:['fotos/brinco-flor-perola-2.jpg']},
+ {n:'Brinco Flor',tipo:'brinco',fins:['rodio'],arte:'flor',foto:'fotos/brinco-flor.jpg',selo:'',mais:['fotos/brinco-flor-2.jpg']},
+ {n:'Brinco Pérola Luxo',tipo:'brinco',fins:['rodio'],arte:'perola',foto:'fotos/brinco-perola-luxo.jpg',selo:'Peça única',mais:['fotos/brinco-perola-luxo-2.jpg']},
+ {n:'Brinco Círculo Triplo',tipo:'brinco',fins:['dourado'],arte:'circulo',foto:'fotos/brinco-circulo-triplo.jpg',selo:'',mais:['fotos/brinco-circulo-triplo-2.jpg']},
+ {n:'Brinco Abelha',tipo:'brinco',fins:['dourado','rodio'],arte:'abelha',foto:'fotos/brinco-abelha.jpg',selo:'',mais:['fotos/brinco-abelha-2.jpg']},
+ {n:'Brinco Pérola Dupla',tipo:'brinco',fins:['dourado'],arte:'perolaDupla',foto:'fotos/brinco-perola-dupla.jpg',selo:'',mais:['fotos/brinco-perola-dupla-2.jpg']},
+ {n:'Brinco Navete',tipo:'brinco',fins:['rodio'],arte:'navete',foto:'fotos/brinco-navete.jpg',selo:'',mais:['fotos/brinco-navete-2.jpg']},
+ {n:'Brinco Curvas',tipo:'argola',fins:['dourado'],arte:'curvas',foto:'fotos/brinco-curvas.jpg',selo:'',mais:['fotos/brinco-curvas-2.jpg']},
+ {n:'Brinco Duo Pavê',tipo:'argola',fins:['dourado'],arte:'duo',foto:'fotos/brinco-duo-pave.jpg',selo:'',mais:['fotos/brinco-duo-pave-2.jpg']},
+ {n:'Argola Pavê',tipo:'argola',fins:['dourado'],arte:'argolaPave',foto:'fotos/argola-pave.jpg',selo:'Sob encomenda',mais:['fotos/argola-pave-2.jpg']},
+ {n:'Brinco Meia Lua',tipo:'brinco',fins:['rodio'],arte:'meiaLua',foto:'fotos/brinco-meia-lua.jpg',selo:'',mais:['fotos/brinco-meia-lua-2.jpg']},
+ {n:'Brinco Enlace',tipo:'brinco',fins:['dourado'],arte:'enlace',foto:'fotos/brinco-enlace.jpg',selo:'',mais:['fotos/brinco-enlace-2.jpg']},
+ {n:'Brinco Orgânico',tipo:'brinco',fins:['dourado'],arte:'organico',foto:'fotos/brinco-organico.jpg',selo:'',mais:['fotos/brinco-organico-2.jpg']},
+ {n:'Brinco Trio Gota',tipo:'brinco',fins:['rodio'],arte:'trioGota',foto:'fotos/brinco-trio-gota.jpg',selo:'',mais:['fotos/brinco-trio-gota-2.jpg','fotos/brinco-trio-gota-3.jpg']},
+ {n:'Brinco Pavê',tipo:'brinco',fins:['dourado'],arte:'pave',foto:'fotos/brinco-pave.jpg',selo:'',mais:[]},
+ {n:'Brinco Coração',tipo:'brinco',fins:['rodio'],arte:'coracao',foto:'fotos/brinco-coracao.jpg',selo:'',mais:['fotos/brinco-coracao-2.jpg']},
+ {n:'Piercing Fake',tipo:'argola',fins:['rodio'],arte:'piercing',foto:'fotos/piercing-fake.jpg',selo:'',mais:[]},
+ {n:'Colar Elegance',tipo:'colar',fins:['dourado'],arte:'colar',foto:'fotos/colar-elegance.jpg',selo:'Peça única',mais:['fotos/colar-elegance-2.jpg','fotos/colar-elegance-3.jpg']},
+ {n:'Brinco Oval',tipo:'brinco',fins:['dourado'],arte:'oval',foto:'fotos/brinco-oval.jpg',selo:'',mais:['fotos/brinco-oval-2.jpg']},
+ {n:'Brinco Gota',tipo:'brinco',fins:['rodio'],arte:'gota',foto:'fotos/brinco-gota.jpg',selo:'',mais:[]},
+ {n:'Brinco Pena',tipo:'brinco',fins:['rodio'],arte:'pena',foto:'fotos/brinco-pena.jpg',selo:'',mais:[]},
+ {n:'Brinco Argola',tipo:'argola',fins:['rodio','dourado'],arte:'argola',foto:'fotos/brinco-argola.jpg',selo:'',mais:[]},
+ {n:'Brinco Madrepérola',tipo:'brinco',fins:['rodio'],arte:'madre',foto:'fotos/brinco-madreperola.jpg',selo:'',mais:[]},
+ {n:'Brinco Argola Tripla',tipo:'argola',fins:['rodio'],arte:'tripla',foto:'fotos/brinco-argola-tripla.jpg',selo:'',mais:['fotos/brinco-argola-tripla-2.jpg','fotos/brinco-argola-tripla-3.jpg']},
+ {n:'Brinco Nó',tipo:'brinco',fins:['dourado'],arte:'no',foto:'fotos/brinco-no.jpg',selo:'',mais:[]},
+ {n:'Brinco Borboleta',tipo:'brinco',fins:['dourado'],arte:'borboleta',foto:'fotos/brinco-borboleta.jpg',selo:'',mais:['fotos/brinco-borboleta-2.jpg']},
+ {n:'Pulseira Escamas',tipo:'colar',fins:['rodio'],arte:'pulseira',foto:'fotos/pulseira-escamas.jpg',selo:'',mais:['fotos/pulseira-escamas-2.jpg','fotos/pulseira-escamas-3.jpg']}
 ];
 
 const FIN = {dourado:'Banho dourado',rodio:'Banho de ródio branco'};
@@ -388,15 +455,16 @@ const chips = (el,list,get,set) => {
 chips($('fTipo'),TIPOS,()=>fT,v=>fT=v);
 chips($('fFin'),FINS,()=>fF,v=>{fF=v;if(v!=='todos')P.forEach((p,i)=>{if(p.fins.includes(v))pick[i]=v})});
 
+const slug = p => (p.foto||p.n).replace(/^fotos\//,'').replace(/\.[a-z]+$/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const card = (p,i) => {
  const f = pick[i];
  const msg = `Olá, Fabi! Vi no site e tenho interesse nesta peça: ${p.n} (${FIN[f].toLowerCase()}). Está disponível?`;
  const pic = p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.n)}, ${FIN[f].toLowerCase()}" loading="lazy">` : art(p.arte,f);
  const dots = p.fins.map(x=>`<button type="button" class="dot ${x}" data-i="${i}" data-f="${x}" aria-pressed="${x===f}" aria-label="${FIN[x]}" title="${FIN[x]}"></button>`).join('');
  return `<article class="card">
-  <div class="pic">${pic}${p.selo?`<span class="tag">${esc(p.selo)}</span>`:''}</div>
+  <div class="pic"><a href="#${slug(p)}" aria-label="Ver detalhes: ${esc(p.n)}"></a>${pic}${p.selo?`<span class="tag">${esc(p.selo)}</span>`:''}</div>
   <div class="info">
-   <h3>${esc(p.n)}</h3>
+   <h3><a href="#${slug(p)}">${esc(p.n)}</a></h3>
    <div class="fin">${dots}<span>${FIN[f]}</span></div>
    <a class="ask" href="${link(msg)}" target="_blank" rel="noopener">Quero esta <span aria-hidden="true">→</span></a>
   </div></article>`;
@@ -412,6 +480,131 @@ $('grid').addEventListener('click', e => {
  const again = $('grid').querySelector(`.dot[data-i="${d.dataset.i}"][data-f="${d.dataset.f}"]`); again&&again.focus();
 });
 draw();
+
+/* ======== página da peça ======== */
+const TIPO1 = {brinco:'Brincos',argola:'Argolas',colar:'Colares e pulseiras'};
+const CUID = ['Coloque a semijoia por último, depois de perfume, creme e maquiagem.','Tire antes de banho, piscina, mar e atividade física.','Limpe com flanela macia e seca depois de usar.','Guarde cada peça separada, em saquinho ou caixinha, longe da umidade.'];
+const ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+const ICON_Z = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>';
+const sec = $('peca'), mainEl = document.querySelector('main'), T0 = document.title;
+let cur = -1, img = 0;
+const fotosDe = p => [p.foto, ...(p.mais||[])].filter(Boolean);
+const msgDe = (p,f) => `Olá, Fabi! Vi no site e tenho interesse nesta peça: ${p.n} (${FIN[f].toLowerCase()}). Está disponível?`;
+
+const renderPeca = i => {
+ const p = P[i], f = pick[i], fs = fotosDe(p), n = P.length;
+ const prev = P[(i-1+n)%n], next = P[(i+1)%n];
+ const rel = P.map((q,j)=>[q,j]).filter(([q,j])=>j!==i).sort((a,b)=>(b[0].tipo===p.tipo)-(a[0].tipo===p.tipo)||((a[1]-i+n)%n)-((b[1]-i+n)%n)).slice(0,4);
+ const src = fs[img] || fs[0];
+ sec.innerHTML = `
+ <nav class="crumbs" aria-label="Você está em"><a href="#colecao">Coleção</a><span>/</span><a href="#colecao" data-tipo="${p.tipo}">${TIPO1[p.tipo]}</a><span>/</span><span>${esc(p.n)}</span></nav>
+ <div class="pd">
+  <div>
+   <div class="stage2" id="stage">
+    ${src?`<img id="big" src="${esc(src)}" alt="${esc(p.n)}, foto ${img+1} de ${fs.length}" class="${/brinco-no\.jpg$/.test(src)||img>0?'cover':''}">`:art(p.arte,f)}
+    <div class="lens" id="lens"></div>
+    ${fs.length>1?`<div class="arrows"><button type="button" data-go="-1" aria-label="Foto anterior">‹</button><button type="button" data-go="1" aria-label="Próxima foto">›</button></div>`:''}
+    <span class="zhint" id="zhint">Passe o mouse para usar a lupa</span>
+    <button type="button" class="zbtn" id="zbtn" aria-pressed="false" aria-label="Ampliar a foto">${ICON_Z}</button>
+   </div>
+   ${fs.length>1?`<div class="thumbs" role="group" aria-label="Fotos da peça">${fs.map((s,k)=>`<button type="button" data-img="${k}" aria-pressed="${k===img}" aria-label="Foto ${k+1}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+  </div>
+  <div class="pinfo">
+   <p class="eyebrow">${TIPO1[p.tipo]}</p>
+   <h1>${esc(p.n)}</h1>
+   ${p.selo?`<span class="sel">${esc(p.selo)}</span>`:''}
+   <p class="lead">Semijoia em ${FIN[f].toLowerCase()}. O valor e a disponibilidade são confirmados pela Fabi na conversa, e a mensagem já vai pronta com o nome da peça.</p>
+   <p class="bh">Banho</p>
+   <div class="banhos" role="group" aria-label="Escolha o banho">${p.fins.map(x=>`<button type="button" data-fin="${x}" aria-pressed="${x===f}"><i class="${x}"></i>${x==='dourado'?'Dourado':'Ródio branco'}</button>`).join('')}</div>
+   <div class="pbtns">
+    <a class="btn wa" href="${link(msgDe(p,f))}" target="_blank" rel="noopener">${ICON_WA}Quero esta peça</a>
+    <button type="button" class="btn ghost" id="share">Compartilhar esta peça</button>
+   </div>
+   <p class="shared" id="shared" role="status"></p>
+   <dl class="spec">
+    <dt>Tipo</dt><dd>${TIPO1[p.tipo]}</dd>
+    <dt>Banho</dt><dd>${p.fins.map(x=>FIN[x]).join(' ou ')}</dd>
+    <dt>Pedido</dt><dd>Direto com a Fabi, por mensagem</dd>
+    <dt>Entrega</dt><dd>Combinada na conversa, com entrega ou retirada</dd>
+   </dl>
+   <details class="acc"><summary>Cuidados com a peça</summary><ul>${CUID.map(c=>`<li>${c}</li>`).join('')}</ul></details>
+   <details class="acc"><summary>Como pedir</summary><ol><li>Escolha o banho que preferir.</li><li>Toque em “Quero esta peça”: a conversa abre com tudo escrito.</li><li>A Fabi confirma valor, disponibilidade e entrega.</li></ol></details>
+  </div>
+ </div>
+ <nav class="pnav" aria-label="Outras peças">
+  <a href="#${slug(prev)}"><span>← Anterior</span><b>${esc(prev.n)}</b></a>
+  <a href="#${slug(next)}"><span>Próxima →</span><b>${esc(next.n)}</b></a>
+ </nav>
+ <div class="rel"><h2>Você também pode gostar</h2><div class="grid" id="relgrid">${rel.map(([q,j])=>card(q,j)).join('')}</div></div>`;
+ document.title = `${p.n} · Fabi Semijoias`;
+ bindZoom();
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches) $('zhint').textContent='Toque na foto para ampliar';
+};
+
+const bindZoom = () => {
+ const st=$('stage'), big=$('big'), lens=$('lens'), zb=$('zbtn'); if(!st||!big) return;
+ const Z=2.6, fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const box = () => {
+  const r=big.getBoundingClientRect(), cs=getComputedStyle(big), pad=parseFloat(cs.paddingLeft)||0;
+  const cw=r.width-2*pad, ch=r.height-2*pad, nw=big.naturalWidth||1, nh=big.naturalHeight||1;
+  const s = big.classList.contains('cover') ? Math.max(cw/nw,ch/nh) : Math.min(cw/nw,ch/nh);
+  const dw=nw*s, dh=nh*s; return {r, x:r.left+pad+(cw-dw)/2, y:r.top+pad+(ch-dh)/2, dw, dh};
+ };
+ const setZoom = on => {st.classList.toggle('zoom',on); zb.setAttribute('aria-pressed',on); zb.setAttribute('aria-label',on?'Voltar ao tamanho normal':'Ampliar a foto'); if(!on) big.style.transformOrigin='50% 50%'; st.classList.remove('lensing')};
+ const origin = (cx,cy) => {const r=st.getBoundingClientRect(); big.style.transformOrigin=`${Math.min(100,Math.max(0,(cx-r.left)/r.width*100))}% ${Math.min(100,Math.max(0,(cy-r.top)/r.height*100))}%`};
+ st.addEventListener('pointermove', e => {
+  if(st.classList.contains('zoom')){origin(e.clientX,e.clientY);return}
+  if(!fine||e.pointerType!=='mouse'||e.target.closest('button')){st.classList.remove('lensing');return}
+  const b=box(), fx=(e.clientX-b.x)/b.dw, fy=(e.clientY-b.y)/b.dh;
+  if(fx<0||fx>1||fy<0||fy>1){st.classList.remove('lensing');return}
+  const L=lens.offsetWidth||200, sr=st.getBoundingClientRect();
+  st.classList.add('lensing');
+  lens.style.left=(e.clientX-sr.left-L/2)+'px'; lens.style.top=(e.clientY-sr.top-L/2)+'px';
+  lens.style.backgroundImage=`url("${big.currentSrc||big.src}")`;
+  lens.style.backgroundSize=`${b.dw*Z}px ${b.dh*Z}px`;
+  lens.style.backgroundPosition=`${-(fx*b.dw*Z-L/2)}px ${-(fy*b.dh*Z-L/2)}px`;
+ });
+ st.addEventListener('pointerleave', () => st.classList.remove('lensing'));
+ st.addEventListener('click', e => {
+  if(e.target.closest('.arrows')) return;
+  if(e.target.closest('#zbtn')){setZoom(!st.classList.contains('zoom'));return}
+  const on=!st.classList.contains('zoom'); if(on) origin(e.clientX,e.clientY); setZoom(on);
+ });
+};
+
+const showImg = k => {const fs=fotosDe(P[cur]); img=(k+fs.length)%fs.length; renderPeca(cur)};
+sec.addEventListener('click', e => {
+ const g=e.target.closest('[data-go]'); if(g){e.stopPropagation(); showImg(img+ +g.dataset.go); return}
+ const t=e.target.closest('[data-img]'); if(t){showImg(+t.dataset.img); return}
+ const b=e.target.closest('[data-fin]'); if(b){pick[cur]=b.dataset.fin; renderPeca(cur); draw(); sec.querySelector(`[data-fin="${b.dataset.fin}"]`)?.focus(); return}
+ const d=e.target.closest('.dot'); if(d){pick[+d.dataset.i]=d.dataset.f; renderPeca(cur); draw(); return}
+ const c=e.target.closest('[data-tipo]'); if(c){fT=c.dataset.tipo; $('fTipo').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===fT)); draw()}
+ if(e.target.closest('#share')){
+  const url=location.href, p=P[cur], out=$('shared');
+  const done=t=>{out.textContent=t};
+  if(navigator.share){navigator.share({title:p.n+' · Fabi Semijoias',url}).catch(()=>{})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>done('Link copiado. É só colar na conversa.'),()=>done('Copie este link: '+url))}
+  else done('Copie este link: '+url);
+ }
+});
+addEventListener('keydown', e => {
+ if(sec.hidden) return;
+ if(e.key==='Escape'){const st=$('stage'); if(st?.classList.contains('zoom')) st.querySelector('#zbtn').click()}
+ if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&fotosDe(P[cur]).length>1) showImg(img+(e.key==='ArrowRight'?1:-1));
+});
+
+const route = () => {
+ const h=decodeURIComponent(location.hash.slice(1)), i=P.findIndex(p=>slug(p)===h);
+ if(i>=0){
+  if(i!==cur){cur=i; img=0}
+  mainEl.hidden=true; sec.hidden=false; renderPeca(i); scrollTo(0,0);
+ } else {
+  cur=-1; sec.hidden=true; sec.innerHTML=''; mainEl.hidden=false; document.title=T0;
+  const el=h&&document.getElementById(h); if(el) el.scrollIntoView();
+ }
+};
+addEventListener('hashchange', route);
+route();
 }
 </script>
 </body>
