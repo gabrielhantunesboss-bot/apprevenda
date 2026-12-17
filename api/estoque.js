@@ -3,7 +3,10 @@ import { rpc, configurado } from './_lib.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (!configurado()) return res.status(200).json({ ativo: false, pecas: {} });
+  if (!configurado()) {
+    const faltam = ['SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY', 'MP_ACCESS_TOKEN', 'SITE_TOKEN'].filter(k => !process.env[k]);
+    return res.status(200).json({ ativo: false, pecas: {}, motivo: 'Faltam na Vercel: ' + faltam.join(', ') });
+  }
   try {
     const linhas = await rpc('site_estoque');
     const pecas = {};
@@ -11,6 +14,6 @@ export default async function handler(req, res) {
     res.status(200).json({ ativo: true, pecas });
   } catch (e) {
     console.error('estoque', e.message);
-    res.status(200).json({ ativo: false, pecas: {} });
+    res.status(200).json({ ativo: false, pecas: {}, motivo: 'Banco respondeu: ' + String(e.message).slice(0, 160) });
   }
 }
