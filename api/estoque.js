@@ -1,0 +1,16 @@
+// Estoque público do site: código, preço e quantas peças estão livres agora.
+import { rpc, configurado } from './_lib.js';
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (!configurado()) return res.status(200).json({ ativo: false, pecas: {} });
+  try {
+    const linhas = await rpc('site_estoque');
+    const pecas = {};
+    for (const l of linhas || []) pecas[l.codigo] = { preco: Number(l.preco) || 0, disponivel: l.disponivel, reservado: l.reservado };
+    res.status(200).json({ ativo: true, pecas });
+  } catch (e) {
+    console.error('estoque', e.message);
+    res.status(200).json({ ativo: false, pecas: {} });
+  }
+}
