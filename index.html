@@ -203,13 +203,44 @@ details.acc li{margin:6px 0}
 
 footer{background:var(--ink);color:#d8cfc0}
 footer .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding-block:72px 40px}
-footer .logo{color:#fbf8f3}
+footer .logo{color:#fbf8f3;text-align:center!important}
 footer .links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 footer .btn{border-color:#5a5045;background:transparent;color:#fbf8f3}
 footer .btn:hover{background:#fbf8f3;color:var(--ink)}
 footer .btn.main{background:#fbf8f3;color:var(--ink);border-color:#fbf8f3}
 footer p{margin:0;font-size:13px;letter-spacing:.06em;color:#a99f91}
 footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+
+/* ajustes de celular: tudo centralizado */
+.fin .fm{display:none}
+@media(max-width:860px){
+ .hero>div:not(.arch),.hero .copy{text-align:center}
+ .hero p.lead{margin-left:auto;margin-right:auto}
+ .hero .btns{justify-content:center}
+ .facts div{text-align:center}
+ .split{text-align:center}
+ .quote{border-left:0;padding-left:0;border-top:1px solid var(--gold-l);padding-top:22px;max-width:26em;margin-left:auto;margin-right:auto}
+ .split .btns{justify-content:center}
+ ol.care{text-align:left;max-width:30em;margin-left:auto;margin-right:auto}
+ .pinfo{text-align:center}
+ .pinfo .lead{max-width:30em;margin-left:auto;margin-right:auto}
+ .banhos{justify-content:center}
+ .pinfo .btn{width:100%}
+ dl.spec{text-align:left}
+ details.acc{text-align:left}
+ .crumbs{text-align:center}
+ .rel h2{text-align:center}
+}
+@media(max-width:520px){
+ .hero .btns{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto}
+ .facts div{padding:18px 6px 0!important}
+ .fin .fx{display:none}
+ .fin .fm{display:inline;white-space:nowrap}
+ footer .links{flex-direction:column;align-items:stretch;width:100%;max-width:300px}
+ #foneTxt{line-height:1.9}
+ #foneTxt span{display:block}
+ #foneTxt .sep{display:none}
+}
 </style>
 </head>
 <body>
@@ -440,9 +471,8 @@ const link = txt => WHATSAPP
  : `https://ig.me/m/${INSTAGRAM}`;
 const geral = 'Olá, Fabi! Vim pelo site e queria conhecer as peças disponíveis.';
 $('heroMsg').href = link(geral); $('footMsg').href = link(geral);
-$('foneTxt').textContent = WHATSAPP
- ? `WhatsApp: +${WHATSAPP.slice(0,2)} (${WHATSAPP.slice(2,4)}) ${WHATSAPP.slice(4,-4)}-${WHATSAPP.slice(-4)} · Instagram @${INSTAGRAM}`
- : `Instagram @${INSTAGRAM}`;
+$('foneTxt').innerHTML = (WHATSAPP
+ ? `<span>WhatsApp +${WHATSAPP.slice(0,2)} (${WHATSAPP.slice(2,4)}) ${WHATSAPP.slice(4,-4)}-${WHATSAPP.slice(-4)}</span><span class="sep"> · </span>` : '') + `<span>Instagram @${INSTAGRAM}</span>`;
 $('nPecas').textContent = `${P.length} modelos`;
 
 /* ======== vitrine ======== */
@@ -465,7 +495,7 @@ const card = (p,i) => {
   <div class="pic"><a href="#${slug(p)}" aria-label="Ver detalhes: ${esc(p.n)}"></a>${pic}${p.selo?`<span class="tag">${esc(p.selo)}</span>`:''}</div>
   <div class="info">
    <h3><a href="#${slug(p)}">${esc(p.n)}</a></h3>
-   <div class="fin">${dots}<span>${FIN[f]}</span></div>
+   <div class="fin">${dots}<span class="fx">${FIN[f]}</span><span class="fm">${f==='dourado'?'Dourado':'Ródio branco'}</span></div>
    <a class="ask" href="${link(msg)}" target="_blank" rel="noopener">Quero esta <span aria-hidden="true">→</span></a>
   </div></article>`;
 };
@@ -538,7 +568,7 @@ const renderPeca = i => {
  <div class="rel"><h2>Você também pode gostar</h2><div class="grid" id="relgrid">${rel.map(([q,j])=>card(q,j)).join('')}</div></div>`;
  document.title = `${p.n} · Fabi Semijoias`;
  bindZoom();
- if(!matchMedia('(hover:hover) and (pointer:fine)').matches) $('zhint').textContent='Toque na foto para ampliar';
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches||navigator.maxTouchPoints>0) $('zhint').textContent='Toque na foto para ampliar';
 };
 
 const bindZoom = () => {
