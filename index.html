@@ -65,6 +65,7 @@ header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
 .hero p.lead{font-size:18px;color:var(--soft);max-width:28em;margin:26px 0 36px}
 .arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;background:var(--tile);overflow:hidden;outline:1px solid var(--line);outline-offset:14px}
 .arch svg{position:absolute;inset:0;width:100%;height:100%}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12% 8% 16%;mix-blend-mode:multiply}
 .arch figcaption{position:absolute;left:0;right:0;bottom:26px;text-align:center;font:italic 400 18px/1 var(--serif);color:var(--soft)}
 .facts{display:flex;gap:0;margin-top:52px;border-top:1px solid var(--line)}
 .facts div{flex:1;padding:20px 18px 0 0;font-size:13px;color:var(--soft);letter-spacing:.04em}
@@ -90,8 +91,9 @@ header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
 .card{display:flex;flex-direction:column;text-align:center}
 .pic{position:relative;aspect-ratio:4/5;background:var(--tile);display:grid;place-items:center;overflow:hidden}
 .pic svg{width:100%;height:auto}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%;mix-blend-mode:multiply;transition:transform .6s}
 .card:hover .pic img{transform:scale(1.04)}
+.pic img[src*="brinco-no"]{object-fit:cover;padding:0;mix-blend-mode:normal}
 .tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);white-space:nowrap;font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;padding:7px 12px;background:var(--paper);color:var(--gold)}
 .info{padding-top:20px;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
 .info h3{font-size:clamp(21px,2.4vw,25px);font-weight:500}
@@ -187,7 +189,8 @@ footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;fo
 </div>
 </div>
 <figure class="arch" aria-hidden="true" style="margin:0">
-<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet">
+<img src="fotos/brinco-flor-perola.jpg" alt="">
+<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" style="display:none">
 <g id="sprig" style="display:none"></g>
 <g transform="translate(200 250)" class="ln dourado">
 <g id="heroL"></g><g id="heroR"></g>
@@ -209,7 +212,7 @@ footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;fo
 <div class="row" id="fFin" role="group" aria-label="Filtrar por acabamento"></div>
 </div>
 <div class="grid" id="grid"></div>
-<p class="note">Desenhos ilustrativos enquanto as fotos das peças não entram no site. Os selos “Peça única” e “Sob encomenda” são exemplos.</p>
+<p class="note">Fotos do fornecedor; a cor pode variar levemente conforme a tela. Os selos “Peça única” e “Sob encomenda” são exemplos.</p>
 </div>
 </section>
 
@@ -279,33 +282,33 @@ const INSTAGRAM = 'semijoiasfabi';
    foto: caminho da foto real, ex.: 'fotos/brinco-flor.jpg' (deixe '' para usar o desenho)
    selo: '' | 'Peça única' | 'Sob encomenda' | 'Esgotado' */
 const P = [
- {n:'Brinco Flor Pérola',tipo:'brinco',fins:['dourado'],arte:'florPerola',foto:'',selo:''},
- {n:'Brinco Flor',tipo:'brinco',fins:['rodio'],arte:'flor',foto:'',selo:''},
- {n:'Brinco Pérola Luxo',tipo:'brinco',fins:['rodio'],arte:'perola',foto:'',selo:'Peça única'},
- {n:'Brinco Círculo Triplo',tipo:'brinco',fins:['dourado'],arte:'circulo',foto:'',selo:''},
- {n:'Brinco Abelha',tipo:'brinco',fins:['dourado','rodio'],arte:'abelha',foto:'',selo:''},
- {n:'Brinco Pérola Dupla',tipo:'brinco',fins:['dourado'],arte:'perolaDupla',foto:'',selo:''},
- {n:'Brinco Navete',tipo:'brinco',fins:['rodio'],arte:'navete',foto:'',selo:''},
- {n:'Brinco Curvas',tipo:'argola',fins:['dourado'],arte:'curvas',foto:'',selo:''},
- {n:'Brinco Duo Pavê',tipo:'argola',fins:['dourado'],arte:'duo',foto:'',selo:''},
- {n:'Argola Pavê',tipo:'argola',fins:['dourado'],arte:'argolaPave',foto:'',selo:'Sob encomenda'},
- {n:'Brinco Meia Lua',tipo:'brinco',fins:['rodio'],arte:'meiaLua',foto:'',selo:''},
- {n:'Brinco Enlace',tipo:'brinco',fins:['dourado'],arte:'enlace',foto:'',selo:''},
- {n:'Brinco Orgânico',tipo:'brinco',fins:['dourado'],arte:'organico',foto:'',selo:''},
- {n:'Brinco Trio Gota',tipo:'brinco',fins:['rodio'],arte:'trioGota',foto:'',selo:''},
- {n:'Brinco Pavê',tipo:'brinco',fins:['dourado'],arte:'pave',foto:'',selo:''},
- {n:'Brinco Coração',tipo:'brinco',fins:['rodio'],arte:'coracao',foto:'',selo:''},
- {n:'Piercing Fake',tipo:'argola',fins:['rodio'],arte:'piercing',foto:'',selo:''},
- {n:'Colar Elegance',tipo:'colar',fins:['dourado'],arte:'colar',foto:'',selo:'Peça única'},
- {n:'Brinco Oval',tipo:'brinco',fins:['dourado'],arte:'oval',foto:'',selo:''},
- {n:'Brinco Gota',tipo:'brinco',fins:['rodio'],arte:'gota',foto:'',selo:''},
- {n:'Brinco Pena',tipo:'brinco',fins:['rodio'],arte:'pena',foto:'',selo:''},
- {n:'Brinco Argola',tipo:'argola',fins:['rodio','dourado'],arte:'argola',foto:'',selo:''},
- {n:'Brinco Madrepérola',tipo:'brinco',fins:['rodio'],arte:'madre',foto:'',selo:''},
- {n:'Brinco Argola Tripla',tipo:'argola',fins:['rodio'],arte:'tripla',foto:'',selo:''},
- {n:'Brinco Nó',tipo:'brinco',fins:['dourado'],arte:'no',foto:'',selo:''},
- {n:'Brinco Borboleta',tipo:'brinco',fins:['dourado'],arte:'borboleta',foto:'',selo:''},
- {n:'Pulseira Escamas',tipo:'colar',fins:['rodio'],arte:'pulseira',foto:'',selo:''}
+ {n:'Brinco Flor Pérola',tipo:'brinco',fins:['dourado'],arte:'florPerola',foto:'fotos/brinco-flor-perola.jpg',selo:''},
+ {n:'Brinco Flor',tipo:'brinco',fins:['rodio'],arte:'flor',foto:'fotos/brinco-flor.jpg',selo:''},
+ {n:'Brinco Pérola Luxo',tipo:'brinco',fins:['rodio'],arte:'perola',foto:'fotos/brinco-perola-luxo.jpg',selo:'Peça única'},
+ {n:'Brinco Círculo Triplo',tipo:'brinco',fins:['dourado'],arte:'circulo',foto:'fotos/brinco-circulo-triplo.jpg',selo:''},
+ {n:'Brinco Abelha',tipo:'brinco',fins:['dourado','rodio'],arte:'abelha',foto:'fotos/brinco-abelha.jpg',selo:''},
+ {n:'Brinco Pérola Dupla',tipo:'brinco',fins:['dourado'],arte:'perolaDupla',foto:'fotos/brinco-perola-dupla.jpg',selo:''},
+ {n:'Brinco Navete',tipo:'brinco',fins:['rodio'],arte:'navete',foto:'fotos/brinco-navete.jpg',selo:''},
+ {n:'Brinco Curvas',tipo:'argola',fins:['dourado'],arte:'curvas',foto:'fotos/brinco-curvas.jpg',selo:''},
+ {n:'Brinco Duo Pavê',tipo:'argola',fins:['dourado'],arte:'duo',foto:'fotos/brinco-duo-pave.jpg',selo:''},
+ {n:'Argola Pavê',tipo:'argola',fins:['dourado'],arte:'argolaPave',foto:'fotos/argola-pave.jpg',selo:'Sob encomenda'},
+ {n:'Brinco Meia Lua',tipo:'brinco',fins:['rodio'],arte:'meiaLua',foto:'fotos/brinco-meia-lua.jpg',selo:''},
+ {n:'Brinco Enlace',tipo:'brinco',fins:['dourado'],arte:'enlace',foto:'fotos/brinco-enlace.jpg',selo:''},
+ {n:'Brinco Orgânico',tipo:'brinco',fins:['dourado'],arte:'organico',foto:'fotos/brinco-organico.jpg',selo:''},
+ {n:'Brinco Trio Gota',tipo:'brinco',fins:['rodio'],arte:'trioGota',foto:'fotos/brinco-trio-gota.jpg',selo:''},
+ {n:'Brinco Pavê',tipo:'brinco',fins:['dourado'],arte:'pave',foto:'fotos/brinco-pave.jpg',selo:''},
+ {n:'Brinco Coração',tipo:'brinco',fins:['rodio'],arte:'coracao',foto:'fotos/brinco-coracao.jpg',selo:''},
+ {n:'Piercing Fake',tipo:'argola',fins:['rodio'],arte:'piercing',foto:'fotos/piercing-fake.jpg',selo:''},
+ {n:'Colar Elegance',tipo:'colar',fins:['dourado'],arte:'colar',foto:'fotos/colar-elegance.jpg',selo:'Peça única'},
+ {n:'Brinco Oval',tipo:'brinco',fins:['dourado'],arte:'oval',foto:'fotos/brinco-oval.jpg',selo:''},
+ {n:'Brinco Gota',tipo:'brinco',fins:['rodio'],arte:'gota',foto:'fotos/brinco-gota.jpg',selo:''},
+ {n:'Brinco Pena',tipo:'brinco',fins:['rodio'],arte:'pena',foto:'fotos/brinco-pena.jpg',selo:''},
+ {n:'Brinco Argola',tipo:'argola',fins:['rodio','dourado'],arte:'argola',foto:'fotos/brinco-argola.jpg',selo:''},
+ {n:'Brinco Madrepérola',tipo:'brinco',fins:['rodio'],arte:'madre',foto:'fotos/brinco-madreperola.jpg',selo:''},
+ {n:'Brinco Argola Tripla',tipo:'argola',fins:['rodio'],arte:'tripla',foto:'fotos/brinco-argola-tripla.jpg',selo:''},
+ {n:'Brinco Nó',tipo:'brinco',fins:['dourado'],arte:'no',foto:'fotos/brinco-no.jpg',selo:''},
+ {n:'Brinco Borboleta',tipo:'brinco',fins:['dourado'],arte:'borboleta',foto:'fotos/brinco-borboleta.jpg',selo:''},
+ {n:'Pulseira Escamas',tipo:'colar',fins:['rodio'],arte:'pulseira',foto:'fotos/pulseira-escamas.jpg',selo:''}
 ];
 
 const FIN = {dourado:'Banho dourado',rodio:'Banho de ródio branco'};
