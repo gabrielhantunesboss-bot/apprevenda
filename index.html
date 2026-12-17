@@ -4,172 +4,203 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabi Semijoias</title>
-<meta name="claude:search" content="Site-vitrine de uma marca de semijoias, com catálogo de brincos, argolas, colar e pulseira em banho dourado e ródio branco. A pessoa filtra as peças por tipo e acabamento e pede cada uma por mensagem, sem carrinho nem checkout. Visual clean em branco e dourado com detalhes rosé, no estilo de uma vitrine de joalheria ou lookbook.">
+<meta name="description" content="Fabi Semijoias: brincos, argolas, colares e pulseiras em banho dourado e ródio branco. Peças em poucas unidades, pedido direto por mensagem.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#16120e);
---ink:light-dark(#2d241c,#f4ebdc);
---soft:light-dark(#6f6152,#c9b9a2);
---gold:light-dark(#a87b32,#dcb66c);
---gold2:light-dark(#c9a25a,#b8904a);
---line:light-dark(#ece1cf,#3a2f24);
---ros:light-dark(#f7e4de,#2f2320);
---ros2:light-dark(#fbefeb,#241b18);
---tile:light-dark(#fdf6f3,#201914);
---btn:light-dark(#2d241c,#f4ebdc);--btnInk:light-dark(#fff,#16120e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+--bg:#fbf8f3;        /* marfim */
+--paper:#ffffff;
+--tile:#f3ede3;      /* champanhe, fundo das peças */
+--ink:#1e1a16;
+--soft:#6b6258;
+--gold:#9a7838;      /* dourado de texto e linhas */
+--gold-l:#c9ad74;
+--silver:#878e97;
+--line:#e4dccd;
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+--sans:Jost,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:.005em}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,20px)}
+.band{padding-block:clamp(64px,9vw,128px)}
+.eyebrow{font:400 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+.rule{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold-l);margin:22px auto 0}
+.rule::before,.rule::after{content:"";height:1px;width:56px;background:currentColor}
+.rule i{width:6px;height:6px;transform:rotate(45deg);border:1px solid currentColor}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+
+/* faixa de aviso */
+.notice{background:var(--ink);color:#e9e1d3;text-align:center;font:400 11px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;padding:11px 16px}
 
 /* header */
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold)}
-.logo svg{width:30px;height:30px;flex:none}
-.logo b{font:italic 600 28px/1 "Cormorant Garamond",Georgia,serif}
-.logo small{display:block;font:400 11px/1 Jost,sans-serif;letter-spacing:.2em;margin-top:2px}
-nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:99px;color:var(--soft)}
-nav a:hover{color:var(--ink)}
-nav .cta{background:var(--btn);color:var(--btnInk)}
-@media(max-width:640px){nav a:not(.cta){display:none}}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:14px}
+.nav{display:flex;gap:30px}
+.nav a{text-decoration:none;font:400 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--soft);padding:8px 0;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--ink);border-color:var(--gold-l)}
+.nav.r{justify-content:flex-end}
+.logo{text-decoration:none;text-align:center;color:var(--ink);display:block}
+.logo b{display:block;font:italic 500 34px/1 var(--serif);letter-spacing:.02em}
+.logo small{display:block;font:400 10px/1 var(--sans);letter-spacing:.5em;margin-top:5px;padding-left:.5em;color:var(--gold)}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr auto}.nav.l{display:none}.nav.r a:not(.go){display:none}.logo{text-align:left}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 34px;font:400 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fbf8f3;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fbf8f3}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:500}
-.hero h1 i{color:var(--gold)}
-.hero p{font-size:17px;color:var(--soft);max-width:30em;margin:20px 0 28px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:99px;font:400 15px Jost,sans-serif;text-decoration:none;border:1px solid var(--btn);background:var(--btn);color:var(--btnInk);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--gold2)}
-.btn:focus-visible,.chip:focus-visible,nav a:focus-visible,.card a:focus-visible,.dot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.stage{aspect-ratio:5/4;border-radius:28px;overflow:hidden;background:linear-gradient(150deg,var(--ros2),var(--ros) 55%,light-dark(#f1d3ca,#3a2a25))}
-.stage svg{width:100%;height:100%}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
-.facts div{font-size:14px;color:var(--soft)}
-.facts b{display:block;font:600 22px/1.2 "Cormorant Garamond",serif;color:var(--ink)}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stage{order:-1;aspect-ratio:4/3}}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,7vw,110px);align-items:center;padding-block:clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(44px,6.2vw,82px)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p.lead{font-size:18px;color:var(--soft);max-width:28em;margin:26px 0 36px}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;background:var(--tile);overflow:hidden;outline:1px solid var(--line);outline-offset:14px}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.arch figcaption{position:absolute;left:0;right:0;bottom:26px;text-align:center;font:italic 400 18px/1 var(--serif);color:var(--soft)}
+.facts{display:flex;gap:0;margin-top:52px;border-top:1px solid var(--line)}
+.facts div{flex:1;padding:20px 18px 0 0;font-size:13px;color:var(--soft);letter-spacing:.04em}
+.facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+.facts b{display:block;font:500 26px/1.2 var(--serif);color:var(--ink);letter-spacing:0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.arch{order:-1;max-width:400px;width:calc(100% - 20px);margin:10px auto 0;aspect-ratio:1/1;outline-offset:8px}}
+@media(max-width:520px){.notice{font-size:10px;letter-spacing:.2em}.notice .hm{display:none}.facts b{font-size:21px}.facts div{font-size:12px}.facts div+div{padding-left:12px}.facts div{padding-right:10px}}
 
-/* catalog */
-#colecao{background:var(--ros2)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.head h2{font-size:clamp(34px,4vw,48px);font-weight:500}
-.head p{margin:8px 0 0;color:var(--soft)}
-.filters{display:flex;flex-direction:column;gap:10px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 15px Jost,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,230px),1fr));gap:clamp(14px,2vw,24px)}
-.card{background:var(--bg);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
-.pic{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 38%,var(--ros2),var(--ros) 75%)}
-.pic svg,.pic img{width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;top:12px;left:12px;font-size:13px;padding:4px 12px;border-radius:99px;background:var(--bg);color:var(--gold)}
-.info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.info h3{font-size:clamp(20px,4vw,24px);font-weight:600}
-.fin{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);min-height:28px}
-.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;flex:none}
-.dot[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold)}
-.dot.dourado{background:linear-gradient(135deg,#f6dd98,#c8963e 55%,#9a6b25)}
-.dot.rodio{background:linear-gradient(135deg,#ffffff,#cfd4da 55%,#8f969f)}
-.card .btn{margin-top:auto;min-height:44px;font-size:14px}
-.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:40px}
-.note{font-size:13px;color:var(--soft);margin-top:20px}
+/* coleção */
+#colecao{background:var(--paper);border-block:1px solid var(--line)}
+.head{text-align:center;margin-bottom:44px}
+.head h2{font-size:clamp(40px,5vw,60px)}
+.head p{margin:14px 0 0;color:var(--soft);font-size:14px;letter-spacing:.06em}
+.head .eyebrow{margin:0 0 14px;color:var(--gold);font-size:12px;letter-spacing:.32em}
+.filters{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:52px}
+.row{display:flex;gap:4px 26px;flex-wrap:wrap;justify-content:center}
+.row+.row{gap:4px 20px}
+.chip{background:none;border:0;border-bottom:1px solid transparent;padding:10px 0;min-height:44px;font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);cursor:pointer}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
+#fFin .chip{font:italic 400 17px/1 var(--serif);letter-spacing:.02em;text-transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,220px),1fr));gap:clamp(36px,4vw,56px) clamp(16px,2.6vw,36px)}
+.card{display:flex;flex-direction:column;text-align:center}
+.pic{position:relative;aspect-ratio:4/5;background:var(--tile);display:grid;place-items:center;overflow:hidden}
+.pic svg{width:100%;height:auto}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .pic img{transform:scale(1.04)}
+.tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);white-space:nowrap;font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;padding:7px 12px;background:var(--paper);color:var(--gold)}
+.info{padding-top:20px;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
+.info h3{font-size:clamp(21px,2.4vw,25px);font-weight:500}
+.fin{display:flex;align-items:center;justify-content:center;gap:8px;font:italic 400 15px/1.2 var(--serif);color:var(--soft);min-height:26px}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;flex:none;position:relative}
+.dot::after{content:"";position:absolute;inset:-12px}
+.dot[aria-pressed=true]{box-shadow:0 0 0 1px var(--gold)}
+.dot.dourado{background:linear-gradient(135deg,#ecd49a,#b98f45)}
+.dot.rodio{background:linear-gradient(135deg,#f4f5f7,#a4aab2)}
+.ask{margin-top:auto;padding-top:8px;font:400 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--gold-l)}
+.ask span{transition:transform .25s}
+.ask:hover span{transform:translateX(4px)}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:40px;font:italic 400 20px var(--serif)}
+.note{font-size:12px;color:var(--soft);margin-top:56px;text-align:center;letter-spacing:.03em}
 
-/* how */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:32px}
-.steps div{border-top:1px solid var(--gold2);padding-top:20px}
-.steps svg{width:34px;height:34px;color:var(--gold)}
-.steps h3{font-size:26px;margin:14px 0 6px}
-.steps p{margin:0;color:var(--soft)}
-@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
-@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
-.split h2,#como h2{font-size:clamp(32px,4vw,44px);font-weight:500}
+/* desenhos em traço fino */
+.ln *{fill:none!important;stroke-width:1.2px!important;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.ln.dourado *{stroke:var(--gold)!important}
+.ln.rodio *{stroke:var(--silver)!important}
+.ln [opacity],.ln [stroke-opacity],.ln [stroke-dasharray],.ln [fill="#fff"]{display:none}
+.arch .ln [stroke-opacity]{display:inline;stroke-opacity:.5}
+
+/* como pedir */
+#como .head{margin-bottom:56px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);text-align:center}
+.steps .n{font:italic 400 54px/1 var(--serif);color:var(--gold-l)}
+.steps h3{font-size:27px;margin:14px 0 10px;font-weight:500}
+.steps p{margin:0 auto;color:var(--soft);max-width:22em}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* sobre + cuidados */
+#sobre{background:var(--tile)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,120px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.split h2{font-size:clamp(36px,4.2vw,50px)}
 .split p{color:var(--soft);font-size:17px}
-ul.care{list-style:none;padding:0;margin:20px 0 0}
-ul.care li{padding:14px 0 14px 28px;border-bottom:1px solid var(--line);position:relative}
-ul.care li::before{content:"";position:absolute;left:4px;top:22px;width:9px;height:9px;transform:rotate(45deg);background:var(--gold2)}
-#sobre{background:var(--ros)}
+.quote{font:italic 400 clamp(22px,2.4vw,28px)/1.4 var(--serif);color:var(--ink);border-left:1px solid var(--gold-l);padding-left:22px;margin:28px 0}
+ol.care{list-style:none;counter-reset:c;padding:0;margin:26px 0 0}
+ol.care li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-bottom:1px solid var(--line)}
+ol.care li:first-child{border-top:1px solid var(--line)}
+ol.care li::before{content:"0" counter(c);font:italic 400 20px/1.4 var(--serif);color:var(--gold)}
 
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-footer p{margin:0;color:var(--soft);font-size:14px}
-footer .links{display:flex;gap:8px;flex-wrap:wrap}
+footer{background:var(--ink);color:#d8cfc0}
+footer .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding-block:72px 40px}
+footer .logo{color:#fbf8f3}
+footer .links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+footer .btn{border-color:#5a5045;background:transparent;color:#fbf8f3}
+footer .btn:hover{background:#fbf8f3;color:var(--ink)}
+footer .btn.main{background:#fbf8f3;color:var(--ink);border-color:#fbf8f3}
+footer p{margin:0;font-size:13px;letter-spacing:.06em;color:#a99f91}
+footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a8"/><stop offset=".45" stop-color="#d9a84c"/><stop offset="1" stop-color="#94631f"/></linearGradient>
-<linearGradient id="rd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfd4da"/><stop offset="1" stop-color="#868d97"/></linearGradient>
-<radialGradient id="pl" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f3ebe2"/><stop offset="1" stop-color="#cbbcab"/></radialGradient>
-<radialGradient id="st" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef2f6"/><stop offset="1" stop-color="#b9c2cc"/></radialGradient>
-<radialGradient id="yt" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6c4"/><stop offset=".55" stop-color="#f6c533"/><stop offset="1" stop-color="#c98d0c"/></radialGradient>
-<radialGradient id="mp" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1ede6"/><stop offset="1" stop-color="#d6cfc4"/></radialGradient>
-</defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gd"><stop offset="0" stop-color="#c9ad74"/></linearGradient>
+<linearGradient id="rd"><stop offset="0" stop-color="#a4aab2"/></linearGradient>
+<radialGradient id="pl"><stop offset="0" stop-color="#fff"/></radialGradient>
+<radialGradient id="st"><stop offset="0" stop-color="#fff"/></radialGradient>
+<radialGradient id="yt"><stop offset="0" stop-color="#fff"/></radialGradient>
+<radialGradient id="mp"><stop offset="0" stop-color="#fff"/></radialGradient>
+</defs></svg>
 
+<div class="notice"><span class="hm">Peças em poucas unidades · </span>pedido direto por mensagem</div>
 <header>
 <div class="wrap">
-<a class="logo" href="#topo" aria-label="Fabi Semijoias, início">
-<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 15 13 8h14l5 7-12 17z"/><path d="M8 15h24M13 8l3 7 4-7 4 7 3-7M16 15l4 17 4-17"/></svg>
-<span><b>Fabi</b><small>SEMIJOIAS</small></span>
-</a>
-<nav>
+<nav class="nav l" aria-label="Seções">
 <a href="#colecao">Coleção</a>
 <a href="#como">Como pedir</a>
+</nav>
+<a class="logo" href="#topo" aria-label="Fabi Semijoias, início"><b>Fabi</b><small>SEMIJOIAS</small></a>
+<nav class="nav r" aria-label="Atalhos">
 <a href="#cuidados">Cuidados</a>
-<a class="cta" href="#colecao">Ver peças</a>
+<a class="go" href="#colecao">Ver peças</a>
 </nav>
 </div>
 </header>
 
 <main id="topo">
-<section class="band">
-<div class="wrap hero">
+<section class="wrap hero">
 <div>
-<h1>Semijoias delicadas, em <i>banho dourado</i> e ródio branco.</h1>
-<p>Peças escolhidas a dedo pela Fabi, em poucas unidades de cada modelo. Viu uma que é a sua cara? Chame a gente e a mensagem já vai pronta.</p>
+<p class="eyebrow">Coleção atual</p>
+<h1>Delicadeza que <em>acompanha</em> o seu dia.</h1>
+<p class="lead">Semijoias em banho dourado e ródio branco, escolhidas a dedo pela Fabi. Viu uma que é a sua cara? A mensagem já vai pronta.</p>
 <div class="btns">
 <a class="btn" href="#colecao">Ver a coleção</a>
 <a class="btn ghost" id="heroMsg" href="https://ig.me/m/semijoiasfabi" target="_blank" rel="noopener">Falar com a Fabi</a>
 </div>
 <div class="facts">
 <div><b id="nPecas">27 modelos</b>na vitrine</div>
-<div><b>2 acabamentos</b>dourado e ródio branco</div>
-<div><b>Pedido direto</b>por mensagem</div>
+<div><b>2 banhos</b>dourado e ródio</div>
+<div><b>Direto</b>por mensagem</div>
 </div>
 </div>
-<div class="stage" aria-hidden="true">
-<svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
-<path d="M0 0h260C190 70 120 90 0 110z" fill="#fff" opacity=".35"/>
-<path d="M500 250c-90 20-160 80-190 150h190z" fill="#fff" opacity=".28"/>
-<path d="M340 0c-20 60-10 120 60 170 40 28 80 40 100 40V0z" fill="#f0c9bf" opacity=".45"/>
-<g id="sprig"></g>
-<g transform="translate(250 205)">
-<ellipse cx="-62" cy="160" rx="54" ry="9" fill="#000" opacity=".07"/>
-<ellipse cx="62" cy="160" rx="54" ry="9" fill="#000" opacity=".07"/>
+<figure class="arch" aria-hidden="true" style="margin:0">
+<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet">
+<g id="sprig" style="display:none"></g>
+<g transform="translate(200 250)" class="ln dourado">
 <g id="heroL"></g><g id="heroR"></g>
 </g>
 </svg>
-</div>
-</div>
+<figcaption>Brinco Flor Pérola</figcaption>
+</figure>
 </section>
 
 <section class="band" id="colecao">
 <div class="wrap">
 <div class="head">
-<div>
+<p class="eyebrow">A vitrine</p>
 <h2>Coleção</h2>
 <p id="count">Mostrando todas as peças</p>
 </div>
@@ -177,31 +208,22 @@ footer .links{display:flex;gap:8px;flex-wrap:wrap}
 <div class="row" id="fTipo" role="group" aria-label="Filtrar por tipo"></div>
 <div class="row" id="fFin" role="group" aria-label="Filtrar por acabamento"></div>
 </div>
-</div>
 <div class="grid" id="grid"></div>
-<p class="note">Imagens ilustrativas enquanto as fotos das peças não entram no site. Os selos “Peça única” e “Sob encomenda” são exemplos.</p>
+<p class="note">Desenhos ilustrativos enquanto as fotos das peças não entram no site. Os selos “Peça única” e “Sob encomenda” são exemplos.</p>
 </div>
 </section>
 
 <section class="band" id="como">
 <div class="wrap">
+<div class="head">
+<p class="eyebrow">Simples assim</p>
 <h2>Como pedir</h2>
+<div class="rule"><i></i></div>
+</div>
 <div class="steps">
-<div>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 9 8.5 4h7L19 9l-7 11z"/><path d="M5 9h14"/></svg>
-<h3>Escolha a peça</h3>
-<p>Filtre por tipo ou acabamento. Nos modelos que existem nos dois banhos, toque na cor que preferir.</p>
-</div>
-<div>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 18.5 5.2 15A8 8 0 1 1 9 18.8z"/></svg>
-<h3>Mande a mensagem</h3>
-<p>O botão “Quero esta” abre a conversa com o nome da peça e o acabamento já escritos.</p>
-</div>
-<div>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
-<h3>Combine a entrega</h3>
-<p>A Fabi confirma se a peça está disponível, o valor e a forma de entrega ou retirada.</p>
-</div>
+<div><div class="n">I</div><h3>Escolha a peça</h3><p>Filtre por tipo ou banho. Nos modelos que existem nos dois, toque na cor que preferir.</p></div>
+<div><div class="n">II</div><h3>Mande a mensagem</h3><p>O link “Quero esta” abre a conversa com o nome da peça e o banho já escritos.</p></div>
+<div><div class="n">III</div><h3>Combine a entrega</h3><p>A Fabi confirma a disponibilidade, o valor e a forma de entrega ou retirada.</p></div>
 </div>
 </div>
 </section>
@@ -209,36 +231,36 @@ footer .links{display:flex;gap:8px;flex-wrap:wrap}
 <section class="band" id="sobre">
 <div class="wrap split">
 <div>
+<p class="eyebrow">Sobre</p>
 <h2>Moda, beleza e autoestima</h2>
-<p>A Fabi Semijoias é uma vitrine pequena e cuidada: poucos modelos de cada vez, fotografados um a um e escolhidos para acompanhar o dia a dia, do trabalho ao jantar.</p>
-<p>Acompanhe as novidades no Instagram, onde cada peça nova aparece primeiro.</p>
+<p class="quote">Uma vitrine pequena e cuidada: poucos modelos de cada vez, escolhidos para ir do trabalho ao jantar.</p>
+<p>Cada peça nova aparece primeiro no Instagram.</p>
 <div class="btns"><a class="btn ghost" href="https://www.instagram.com/semijoiasfabi/" target="_blank" rel="noopener">@semijoiasfabi</a></div>
 </div>
 <div id="cuidados">
+<p class="eyebrow">Para durar</p>
 <h2>Cuidados com a sua peça</h2>
-<ul class="care">
+<ol class="care">
 <li>Coloque a semijoia por último, depois de perfume, creme e maquiagem.</li>
 <li>Tire antes de banho, piscina, mar e atividade física.</li>
 <li>Limpe com flanela macia e seca depois de usar.</li>
 <li>Guarde cada peça separada, em saquinho ou caixinha, longe da umidade.</li>
-</ul>
+</ol>
 </div>
 </div>
 </section>
 </main>
 
-<footer class="band">
+<footer>
 <div class="wrap">
-<a class="logo" href="#topo" aria-label="Voltar ao topo">
-<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 15 13 8h14l5 7-12 17z"/><path d="M8 15h24M13 8l3 7 4-7 4 7 3-7M16 15l4 17 4-17"/></svg>
-<span><b>Fabi</b><small>SEMIJOIAS</small></span>
-</a>
+<a class="logo" href="#topo" aria-label="Voltar ao topo"><b>Fabi</b><small>SEMIJOIAS</small></a>
 <div class="links">
-<a class="btn ghost" href="https://www.instagram.com/semijoiasfabi/" target="_blank" rel="noopener">Instagram</a>
-<a class="btn ghost" href="https://linktr.ee/semijoias_fabi" target="_blank" rel="noopener">Todos os links</a>
-<a class="btn" id="footMsg" href="https://ig.me/m/semijoiasfabi" target="_blank" rel="noopener">Falar com a Fabi</a>
+<a class="btn" href="https://www.instagram.com/semijoiasfabi/" target="_blank" rel="noopener">Instagram</a>
+<a class="btn" href="https://linktr.ee/semijoias_fabi" target="_blank" rel="noopener">Todos os links</a>
+<a class="btn main" id="footMsg" href="https://ig.me/m/semijoiasfabi" target="_blank" rel="noopener">Falar com a Fabi</a>
 </div>
-<p id="foneTxt" style="flex-basis:100%"></p>
+<p id="foneTxt"></p>
+<p class="copy">Fabi Semijoias</p>
 </div>
 </footer>
 
@@ -332,14 +354,13 @@ const A = {
 const SINGLE = new Set(['colar','pulseira','piercing']);
 const art = (k,fin) => {
  const m = fin==='dourado'?'url(#gd)':'url(#rd)';
- const sh = x=>`<ellipse cx="${x}" cy="178" rx="${SINGLE.has(k)?60:30}" ry="5" fill="#000" opacity=".07"/>`;
- const body = SINGLE.has(k) ? sh(120)+A[k](120,m) : sh(74)+sh(166)+A[k](74,m)+A[k](166,m);
- return `<svg viewBox="0 0 240 200" role="img" aria-label="Ilustração da peça">${body}</svg>`;
+ const body = SINGLE.has(k) ? A[k](120,m) : A[k](74,m)+A[k](166,m);
+ return `<svg class="ln ${fin}" viewBox="0 20 240 170" role="img" aria-label="Ilustração da peça">${body}</svg>`;
 };
 
 /* ======== hero ======== */
-$('heroL').innerHTML = `<g transform="translate(-62 -100) scale(1.45) translate(-74 -40)">${A.florPerola(74,'url(#gd)')}</g>`;
-$('heroR').innerHTML = `<g transform="translate(62 -100) scale(1.45) translate(-74 -40)">${A.florPerola(74,'url(#gd)')}</g>`;
+$('heroL').innerHTML = `<g transform="translate(-72 -10) scale(1.7) translate(-74 -100)">${A.florPerola(74,'url(#gd)')}</g>`;
+$('heroR').innerHTML = `<g transform="translate(72 -10) scale(1.7) translate(-74 -100)">${A.florPerola(74,'url(#gd)')}</g>`;
 $('sprig').innerHTML = [[40,40,10],[70,24,7],[22,74,8],[96,50,6],[54,92,6],[120,22,5],[30,120,5],[440,330,9],[470,300,7],[410,360,6],[476,360,5]]
  .map(([x,y,r])=>pearl(x,y,r)).join('');
 
@@ -374,7 +395,7 @@ const card = (p,i) => {
   <div class="info">
    <h3>${esc(p.n)}</h3>
    <div class="fin">${dots}<span>${FIN[f]}</span></div>
-   <a class="btn" href="${link(msg)}" target="_blank" rel="noopener">Quero esta</a>
+   <a class="ask" href="${link(msg)}" target="_blank" rel="noopener">Quero esta <span aria-hidden="true">→</span></a>
   </div></article>`;
 };
 const draw = () => {
