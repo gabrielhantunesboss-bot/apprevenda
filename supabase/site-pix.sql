@@ -64,14 +64,14 @@ language sql security definer set search_path = public as $$
 $$;
 
 -- Estoque público do site: código, preço e quantas peças podem ser compradas agora
-create or replace function public.site_estoque()
+create or replace function public.site_estoque(p_token text)
 returns table(codigo text, preco numeric, disponivel int, reservado int)
 language plpgsql security definer set search_path = public as $$
 #variable_conflict use_column
 declare v_loja uuid;
 begin
+  v_loja := public.site_checa_token(p_token);
   perform public.site_expira();
-  select loja_id into v_loja from public.site_config where id = 1;
   return query
   with p as (
     select public.site_cod(d.data->>'codigo') as cod,
@@ -223,7 +223,6 @@ $$;
 
 revoke all on function public.site_checa_token(text) from public, anon, authenticated;
 revoke all on function public.site_expira() from public, anon, authenticated;
-grant execute on function public.site_estoque() to anon, authenticated;
 grant execute on function public.site_status(uuid) to anon, authenticated;
 
 -- ============ CONFIGURAÇÃO (troque os dois valores e rode) ============

@@ -1,5 +1,6 @@
 // Estoque público do site: código, preço e quantas peças estão livres agora.
 import { rpc, configurado } from './_lib.js';
+import { CODIGOS } from './_codigos.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -8,9 +9,10 @@ export default async function handler(req, res) {
     return res.status(200).json({ ativo: false, pecas: {}, motivo: 'Faltam na Vercel: ' + faltam.join(', ') });
   }
   try {
-    const linhas = await rpc('site_estoque');
+    // a versão nova da função exige a senha do site; a antiga (sem senha) fica de reserva
+    const linhas = await rpc('site_estoque', {}, true).catch(() => rpc('site_estoque'));
     const pecas = {};
-    for (const l of linhas || []) pecas[l.codigo] = { preco: Number(l.preco) || 0, disponivel: l.disponivel, reservado: l.reservado };
+    for (const l of linhas || []) if (CODIGOS.has(l.codigo)) pecas[l.codigo] = { preco: Number(l.preco) || 0, disponivel: l.disponivel, reservado: l.reservado };
     res.status(200).json({ ativo: true, pecas });
   } catch (e) {
     console.error('estoque', e.message);
