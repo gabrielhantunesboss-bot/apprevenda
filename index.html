@@ -792,7 +792,10 @@ const final = (v, st) => {
 
 // voltou do app do banco com a página recarregada: retoma a reserva
 try{ const v = JSON.parse(localStorage.getItem('fabi-pix')||'null'); if(v&&v.reserva&&Date.now()<new Date(v.expira).getTime()+10*60*1000){ v.i=P.findIndex(p=>slug(p)===v.slug); if(v.i>=0) mostraQR(v) } }catch{}
-carregaEstoque(); setInterval(()=>{ if(!document.hidden) carregaEstoque() }, 60000);
+carregaEstoque(); setInterval(()=>{ if(!document.hidden) carregaEstoque() }, 30000);
+// voltou para a aba ou abriu outra peça: confere o estoque na hora
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) carregaEstoque() });
+addEventListener('hashchange', ()=>carregaEstoque());
 
 addEventListener('keydown', e => {
  if(sec.hidden) return;
