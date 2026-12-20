@@ -38,8 +38,14 @@ export default async function handler(req, res) {
     }, true);
   } catch (e) {
     console.error('entrega', e.message);
-    await rpc('site_cancelar', { p_reserva: reserva.reserva }, true).catch(() => {});
-    return res.status(500).json({ erro: 'Não consegui registrar a entrega agora. Tente de novo ou fale com a Fabi.' });
+    // Banco ainda sem o site-frete.sql: a retirada segue funcionando como antes
+    const semFuncao = e.status === 404 || /site_entrega/.test(e.message);
+    if (!(semFuncao && entrega.tipo === 'retirada')) {
+      await rpc('site_cancelar', { p_reserva: reserva.reserva }, true).catch(() => {});
+      return res.status(semFuncao ? 503 : 500).json({ erro: semFuncao
+        ? 'A entrega pelo site ainda está sendo ativada. Escolha retirar com a Fabi ou fale com ela pelo WhatsApp.'
+        : 'Não consegui registrar a entrega agora. Tente de novo ou fale com a Fabi.' });
+    }
   }
   const total = Math.round((Number(reserva.preco) + entrega.valor) * 100) / 100;
 
