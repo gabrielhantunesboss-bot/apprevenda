@@ -269,6 +269,7 @@ footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;fo
 .end .w{grid-column:1/-1}
 .end[hidden]{display:none}
 .pxcep{font-size:13px;color:var(--soft);margin:-4px 0 0;line-height:1.5}
+.pxcep a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .pxtot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-size:14px;color:var(--soft)}
 .pxtot b{font:500 22px/1 var(--serif);color:var(--ink)}
 .pxent{margin:-12px 0 16px;font-size:13.5px;color:var(--soft);line-height:1.5;max-width:26em}
@@ -386,7 +387,7 @@ footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;fo
 <div class="steps">
 <div><div class="n">I</div><h3>Escolha a peça</h3><p>Filtre por tipo ou banho. Nos modelos que existem nos dois, toque na cor que preferir.</p></div>
 <div><div class="n">II</div><h3>Mande a mensagem</h3><p>O link “Quero esta” abre a conversa com o nome da peça e o banho já escritos.</p></div>
-<div><div class="n">III</div><h3>Receba onde estiver</h3><p>Retire com a Fabi, receba em mãos em Mirassol ou pelos Correios em todo o Brasil. No Pix do site, o frete já vem calculado pelo CEP.</p></div>
+<div><div class="n">III</div><h3>Retire ou receba em casa</h3><p>Retire com a Fabi ou receba em mãos em Mirassol. Mora em outra cidade? O envio é combinado pelo WhatsApp.</p></div>
 </div>
 </div>
 </section>
@@ -626,7 +627,7 @@ const renderPeca = i => {
    ${selo(p,e)?`<span class="sel${e&&!e.disponivel?' off':''}">${esc(selo(p,e))}</span>`:''}
    ${e&&e.preco?`<p class="pprice">${brl(e.preco)}<small>no Pix</small></p>`:''}
    <p class="lead">${!e?`Semijoia em ${FIN[f].toLowerCase()}. O valor e a disponibilidade são confirmados pela Fabi na conversa, e a mensagem já vai pronta com o nome da peça.`
-     : e.disponivel>0?`Semijoia em ${FIN[f].toLowerCase()}. Pague com Pix aqui mesmo e a peça é sua na hora. Na compra você escolhe: retirar com a Fabi, entrega em mãos em Mirassol ou envio pelos Correios para todo o Brasil.`
+     : e.disponivel>0?`Semijoia em ${FIN[f].toLowerCase()}. Pague com Pix aqui mesmo e a peça é sua na hora. Na compra você escolhe: retirar com a Fabi ou receber em mãos em Mirassol.`
      : e.reservado>0?`Alguém está finalizando a compra desta peça agora. Se o pagamento não for concluído, ela volta para a vitrine em poucos minutos.`
      : `Esta peça esgotou. Fale com a Fabi para saber se ela vai chegar de novo.`}</p>
    <p class="bh">Banho</p>
@@ -645,10 +646,10 @@ const renderPeca = i => {
     <dt>Tipo</dt><dd>${TIPO1[p.tipo]}</dd>
     <dt>Banho</dt><dd>${p.fins.map(x=>FIN[x]).join(' ou ')}</dd>
     <dt>Pagamento</dt><dd>${e?'Pix aqui no site, ou combinado com a Fabi':'Direto com a Fabi, por mensagem'}</dd>
-    <dt>Entrega</dt><dd>${e?'Retirada grátis, entrega em mãos em Mirassol ou Correios para todo o Brasil (frete calculado pelo CEP)':'Combinada na conversa, com entrega ou retirada'}</dd>
+    <dt>Entrega</dt><dd>${e?'Retirada grátis ou entrega em mãos em Mirassol. Outras cidades: combinado pelo WhatsApp':'Combinada na conversa, com entrega ou retirada'}</dd>
    </dl>
    <details class="acc"><summary>Cuidados com a peça</summary><ul>${CUID.map(c=>`<li>${c}</li>`).join('')}</ul></details>
-   <details class="acc"><summary>Como pedir</summary><ol>${e?'<li>Escolha o banho e toque em “Comprar com Pix”.</li><li>A peça fica reservada para você por 15 minutos enquanto paga.</li><li>Escolha como receber: retirada, entrega em mãos ou Correios. O frete entra no mesmo Pix.</li><li>Pagou, é sua: a Fabi separa a peça e manda o código de rastreio pelo WhatsApp quando for pelos Correios.</li>':'<li>Escolha o banho que preferir.</li><li>Toque em “Quero esta peça”: a conversa abre com tudo escrito.</li><li>A Fabi confirma valor, disponibilidade e entrega.</li>'}</ol></details>
+   <details class="acc"><summary>Como pedir</summary><ol>${e?'<li>Escolha o banho e toque em “Comprar com Pix”.</li><li>A peça fica reservada para você por 15 minutos enquanto paga.</li><li>Escolha como receber: retirada ou entrega em mãos em Mirassol. A taxa de entrega entra no mesmo Pix.</li><li>Pagou, é sua: a Fabi separa a peça e chama você no WhatsApp.</li>':'<li>Escolha o banho que preferir.</li><li>Toque em “Quero esta peça”: a conversa abre com tudo escrito.</li><li>A Fabi confirma valor, disponibilidade e entrega.</li>'}</ol></details>
   </div>
  </div>
  <nav class="pnav" aria-label="Outras peças">
@@ -732,7 +733,7 @@ const abrirPix = i => {
    <label>E-mail<input name="email" type="email" inputmode="email" autocomplete="email" required value="${esc(dados.email||'')}"></label>
    <fieldset><legend>Como você quer receber?</legend>
     <label class="w">CEP de entrega<input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" value="${esc(dados.cep||'')}"></label>
-    <p class="pxcep" id="pxcep">Digite o CEP para ver o frete. Para retirar com a Fabi, não precisa.</p>
+    <p class="pxcep" id="pxcep">Mora em Mirassol? Digite o CEP para receber em casa. Para retirar com a Fabi, não precisa.</p>
     <div id="pxops"></div>
     <div class="end" id="pxend" hidden>
      <label class="w">Rua<input name="rua" autocomplete="address-line1" value="${esc(dados.rua||'')}"></label>
@@ -762,14 +763,15 @@ const abrirPix = i => {
   const c = fm.cep.value.replace(/\D/g,'');
   if(c.length===8 && fm.cep.value.length<9) fm.cep.value = c.slice(0,5)+'-'+c.slice(5);
   if(c===cepFeito) return; cepFeito = c;
-  if(c.length!==8){ ops = ops.slice(0,1); $('pxcep').textContent = 'Digite o CEP para ver o frete. Para retirar com a Fabi, não precisa.'; return desenha() }
+  if(c.length!==8){ ops = ops.slice(0,1); $('pxcep').textContent = 'Mora em Mirassol? Digite o CEP para receber em casa. Para retirar com a Fabi, não precisa.'; return desenha() }
   $('pxcep').textContent = 'Calculando o frete…';
   try{
    const j = await fetch('api/frete?cep='+c,{cache:'no-store'}).then(r=>r.json());
    if(c!==cepFeito) return;
    ops = j.opcoes; const temEnvio = ops.length>1;
    if(temEnvio && escolha==='retirada' && !dados.entrega) escolha = ops.slice(1).sort((a,b)=>a.valor-b.valor)[0].tipo;
-   $('pxcep').textContent = temEnvio ? 'Escolha uma das opções abaixo.' : 'Não achei frete para esse CEP. Confira os números ou fale com a Fabi.';
+   if(temEnvio) $('pxcep').textContent = 'Escolha uma das opções abaixo.';
+   else $('pxcep').innerHTML = `A entrega pelo site é só em Mirassol. Para outra cidade, <a href="${link(`Olá, Fabi! Quero a peça ${p.n} (${FIN[f].toLowerCase()}) e moro fora de Mirassol, CEP ${fm.cep.value}. Como fica o envio?`)}" target="_blank" rel="noopener">combine o envio com a Fabi no WhatsApp</a>, ou escolha retirar.`;
    desenha();
   }catch{ $('pxcep').textContent = 'Não consegui calcular o frete agora. Tente de novo em instantes.' }
   // preenche o endereço pelo CEP (ViaCEP), sem apagar o que a cliente já escreveu

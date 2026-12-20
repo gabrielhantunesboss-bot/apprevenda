@@ -15,7 +15,10 @@ export const FRETE = {
   // (postagem pelo app dos Correios, caixa 4 x 12 x 16 cm, 0,3 kg, saindo de Mirassol).
   // Cotado: Rio Preto PAC 16,22 SEDEX 11,10 | SP capital 16,22 e 19,95 | RJ, Porto Alegre e Brasília 23,11 e 48,02
   //         Recife 46,99 e 74,01 | Manaus 64,50 e 84,89. Os valores abaixo arredondam para cima.
+  // Desligado em 20/12/2026 (clientes são da região; envio para fora é combinado no WhatsApp).
+  // Para voltar a oferecer PAC e SEDEX no site, troque para ativo: true.
   correios: {
+    ativo: false,
     faixas: [
       { nome: 'estado de SP', ufs: ['SP'], pac: 16.90, sedex: 20.90, prazoPac: '5 a 7 dias úteis', prazoSedex: '1 a 3 dias úteis' },
       { nome: 'Sul, Sudeste e Centro-Oeste', ufs: ['RJ', 'ES', 'MG', 'PR', 'SC', 'RS', 'DF', 'GO', 'MS', 'MT'], pac: 23.90, sedex: 48.90, prazoPac: '6 a 9 dias úteis', prazoSedex: '2 a 4 dias úteis' },
@@ -51,7 +54,7 @@ export function opcoes(cep) {
     out.push({ tipo: 'local', rotulo: FRETE.local.rotulo, valor: FRETE.local.valor, prazo: FRETE.local.prazo });
   const uf = ufDoCep(c);
   const f = FRETE.correios.faixas.find(x => x.ufs.includes(uf));
-  if (f) {
+  if (f && FRETE.correios.ativo) {
     out.push({ tipo: 'pac', rotulo: 'Correios PAC', valor: f.pac, prazo: `${f.prazoPac} após a postagem` });
     out.push({ tipo: 'sedex', rotulo: 'Correios SEDEX', valor: f.sedex, prazo: `${f.prazoSedex} após a postagem` });
   }
