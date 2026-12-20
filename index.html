@@ -386,7 +386,7 @@ footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;fo
 <div class="steps">
 <div><div class="n">I</div><h3>Escolha a peça</h3><p>Filtre por tipo ou banho. Nos modelos que existem nos dois, toque na cor que preferir.</p></div>
 <div><div class="n">II</div><h3>Mande a mensagem</h3><p>O link “Quero esta” abre a conversa com o nome da peça e o banho já escritos.</p></div>
-<div><div class="n">III</div><h3>Receba onde estiver</h3><p>Retire com a Fabi, receba em mãos em Votuporanga ou pelos Correios em todo o Brasil. No Pix do site, o frete já vem calculado pelo CEP.</p></div>
+<div><div class="n">III</div><h3>Receba onde estiver</h3><p>Retire com a Fabi, receba em mãos em Mirassol ou pelos Correios em todo o Brasil. No Pix do site, o frete já vem calculado pelo CEP.</p></div>
 </div>
 </div>
 </section>
@@ -626,7 +626,7 @@ const renderPeca = i => {
    ${selo(p,e)?`<span class="sel${e&&!e.disponivel?' off':''}">${esc(selo(p,e))}</span>`:''}
    ${e&&e.preco?`<p class="pprice">${brl(e.preco)}<small>no Pix</small></p>`:''}
    <p class="lead">${!e?`Semijoia em ${FIN[f].toLowerCase()}. O valor e a disponibilidade são confirmados pela Fabi na conversa, e a mensagem já vai pronta com o nome da peça.`
-     : e.disponivel>0?`Semijoia em ${FIN[f].toLowerCase()}. Pague com Pix aqui mesmo e a peça é sua na hora. Na compra você escolhe: retirar com a Fabi, entrega em mãos em Votuporanga ou envio pelos Correios para todo o Brasil.`
+     : e.disponivel>0?`Semijoia em ${FIN[f].toLowerCase()}. Pague com Pix aqui mesmo e a peça é sua na hora. Na compra você escolhe: retirar com a Fabi, entrega em mãos em Mirassol ou envio pelos Correios para todo o Brasil.`
      : e.reservado>0?`Alguém está finalizando a compra desta peça agora. Se o pagamento não for concluído, ela volta para a vitrine em poucos minutos.`
      : `Esta peça esgotou. Fale com a Fabi para saber se ela vai chegar de novo.`}</p>
    <p class="bh">Banho</p>
@@ -645,7 +645,7 @@ const renderPeca = i => {
     <dt>Tipo</dt><dd>${TIPO1[p.tipo]}</dd>
     <dt>Banho</dt><dd>${p.fins.map(x=>FIN[x]).join(' ou ')}</dd>
     <dt>Pagamento</dt><dd>${e?'Pix aqui no site, ou combinado com a Fabi':'Direto com a Fabi, por mensagem'}</dd>
-    <dt>Entrega</dt><dd>${e?'Retirada grátis, entrega em mãos em Votuporanga ou Correios para todo o Brasil (frete calculado pelo CEP)':'Combinada na conversa, com entrega ou retirada'}</dd>
+    <dt>Entrega</dt><dd>${e?'Retirada grátis, entrega em mãos em Mirassol ou Correios para todo o Brasil (frete calculado pelo CEP)':'Combinada na conversa, com entrega ou retirada'}</dd>
    </dl>
    <details class="acc"><summary>Cuidados com a peça</summary><ul>${CUID.map(c=>`<li>${c}</li>`).join('')}</ul></details>
    <details class="acc"><summary>Como pedir</summary><ol>${e?'<li>Escolha o banho e toque em “Comprar com Pix”.</li><li>A peça fica reservada para você por 15 minutos enquanto paga.</li><li>Escolha como receber: retirada, entrega em mãos ou Correios. O frete entra no mesmo Pix.</li><li>Pagou, é sua: a Fabi separa a peça e manda o código de rastreio pelo WhatsApp quando for pelos Correios.</li>':'<li>Escolha o banho que preferir.</li><li>Toque em “Quero esta peça”: a conversa abre com tudo escrito.</li><li>A Fabi confirma valor, disponibilidade e entrega.</li>'}</ol></details>

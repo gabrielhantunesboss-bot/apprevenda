@@ -7,8 +7,8 @@ export const FRETE = {
 
   // Entrega em mãos na cidade da Fabi (CEPs que começam com estes números)
   local: {
-    rotulo: 'Entrega em mãos em Votuporanga', valor: 8, prazo: 'Em até 2 dias úteis',
-    ceps: ['155']
+    rotulo: 'Entrega em mãos em Mirassol', valor: 8, prazo: 'Em até 2 dias úteis',
+    ceps: ['1513'] // Mirassol: 15130-000 a 15139-999
   },
 
   // Correios, preço fixo por região (o envio sai do interior de SP).
