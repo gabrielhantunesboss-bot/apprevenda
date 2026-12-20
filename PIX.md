@@ -42,7 +42,7 @@ Depois: Deployments > os três pontinhos do último > **Redeploy**.
 
 ## Entrega e frete (20/12/2026)
 
-Na compra pelo Pix, a cliente escolhe como receber: retirar com a Fabi (grátis), entrega em mãos em Mirassol (CEP 1513x) ou Correios. O frete entra no mesmo Pix.
+Na compra pelo Pix, a cliente escolhe como receber: retirar com a Fabi (grátis), entrega em mãos em Mirassol (CEP 1513x) ou Correios (PAC ou SEDEX, preço por região, cotado em 20/12/2026). O frete entra no mesmo Pix.
 
 1. **Antes de publicar**, rode `supabase/site-frete.sql` uma vez no Supabase > SQL Editor.
 2. Os preços ficam em `api/_frete.js`. Para mudar um valor, troque o número e faça o push.

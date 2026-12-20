@@ -18,7 +18,7 @@ returns void
 language plpgsql security definer set search_path = public as $$
 begin
   perform public.site_checa_token(p_token);
-  if p_tipo not in ('retirada', 'local', 'correios') then raise exception 'entrega invalida'; end if;
+  if p_tipo not in ('retirada', 'local', 'pac', 'sedex') then raise exception 'entrega invalida'; end if;
   if coalesce(p_frete, -1) < 0 or p_frete > 500 then raise exception 'frete invalido'; end if;
   update public.site_reservas
      set entrega = p_tipo, entrega_rotulo = left(p_rotulo, 80), frete = p_frete, endereco = p_endereco
