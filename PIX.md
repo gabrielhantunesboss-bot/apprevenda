@@ -39,3 +39,11 @@ Depois: Deployments > os três pontinhos do último > **Redeploy**.
 - Pago: a peça sai do estoque e entram no app a venda, o recebimento (Pix) e a entrada no caixa. A cliente é reaproveitada pelo telefone ou criada.
 - Não pagou em 15 min: a peça volta sozinha. O Mercado Pago só aceita Pix com no mínimo 30 min de validade, então se a cliente pagar entre 15 e 30 min e a peça ainda estiver livre, a venda vale. Se outra pessoa já levou, a reserva fica como **conflito** e a Fabi devolve o valor pelo Mercado Pago.
 - Parcelado e fiado continuam pelo WhatsApp, lançados no app como sempre.
+
+## Entrega e frete (20/12/2026)
+
+Na compra pelo Pix, a cliente escolhe como receber: retirar com a Fabi (grátis), entrega em mãos em Votuporanga (CEP 155xx) ou Correios. O frete entra no mesmo Pix.
+
+1. **Antes de publicar**, rode `supabase/site-frete.sql` uma vez no Supabase > SQL Editor.
+2. Os preços ficam em `api/_frete.js`. Para mudar um valor, troque o número e faça o push.
+3. Quando o pagamento é aprovado, a venda no app guarda a entrega e o endereço, o endereço vai para as observações da cliente e o frete entra no caixa como uma entrada separada ("Frete pago pela cliente"). Ao pagar a postagem, lance a saída no caixa.

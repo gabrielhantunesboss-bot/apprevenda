@@ -1,6 +1,6 @@
 // Gera o Pix de uma peça e segura a peça por alguns minutos.
 import { rpc, mp, configurado } from './_lib.js';
-import { randomUUID } from 'node:crypto';
+import { validaEntrega, enderecoTexto } from './_frete.js';
 
 const limpa = (s, n) => String(s || '').replace(/[<>]/g, '').trim().slice(0, n);
 
@@ -17,6 +17,9 @@ export default async function handler(req, res) {
   if (nome.length < 2) return res.status(400).json({ erro: 'Escreva seu nome.' });
   if (tel.length < 10) return res.status(400).json({ erro: 'Escreva seu WhatsApp com DDD.' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ erro: 'Escreva um e-mail válido.' });
+  // Entrega: o preço do frete sai da tabela em _frete.js, nunca do navegador
+  const entrega = validaEntrega(b.entrega || { tipo: 'retirada' });
+  if (entrega.erro) return res.status(400).json({ erro: entrega.erro });
 
   let reserva;
   try {
@@ -28,6 +31,18 @@ export default async function handler(req, res) {
     return res.status(500).json({ erro: 'Não consegui reservar agora. Tente de novo.' });
   }
 
+  try {
+    await rpc('site_entrega', {
+      p_reserva: reserva.reserva, p_tipo: entrega.tipo, p_rotulo: entrega.rotulo,
+      p_frete: entrega.valor, p_endereco: entrega.endereco ? { ...entrega.endereco, texto: enderecoTexto(entrega.endereco) } : null
+    }, true);
+  } catch (e) {
+    console.error('entrega', e.message);
+    await rpc('site_cancelar', { p_reserva: reserva.reserva }, true).catch(() => {});
+    return res.status(500).json({ erro: 'Não consegui registrar a entrega agora. Tente de novo ou fale com a Fabi.' });
+  }
+  const total = Math.round((Number(reserva.preco) + entrega.valor) * 100) / 100;
+
   const host = req.headers['x-forwarded-host'] || req.headers.host;
   // O Mercado Pago exige pelo menos 30 min de validade no Pix; a reserva no site é mais curta.
   const validade = new Date(Date.now() + 30 * 60 * 1000).toISOString().replace('Z', '+00:00');
@@ -36,8 +51,8 @@ export default async function handler(req, res) {
     const p = await mp('/v1/payments', {
       method: 'POST', chave: reserva.reserva,
       body: {
-        transaction_amount: Number(reserva.preco),
-        description: `Fabi Semijoias - ${peca}${banho ? ' (' + banho + ')' : ''}`,
+        transaction_amount: total,
+        description: `Fabi Semijoias - ${peca}${banho ? ' (' + banho + ')' : ''}${entrega.valor ? ' + entrega' : ''}`,
         payment_method_id: 'pix',
         external_reference: reserva.reserva,
         notification_url: `https://${host}/api/webhook`,
@@ -48,7 +63,8 @@ export default async function handler(req, res) {
     await rpc('site_vincular', { p_reserva: reserva.reserva, p_payment: String(p.id) }, true);
     const t = p.point_of_interaction?.transaction_data || {};
     return res.status(200).json({
-      reserva: reserva.reserva, valor: Number(reserva.preco), expira: reserva.expira_em,
+      reserva: reserva.reserva, valor: total, preco: Number(reserva.preco), frete: entrega.valor,
+      entrega: entrega.rotulo, endereco: enderecoTexto(entrega.endereco), expira: reserva.expira_em,
       copiaecola: t.qr_code, qr: t.qr_code_base64 ? `data:image/png;base64,${t.qr_code_base64}` : null
     });
   } catch (e) {
