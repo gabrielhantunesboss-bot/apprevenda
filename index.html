@@ -312,6 +312,7 @@ footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;fo
  #foneTxt .sep{display:none}
 }
 </style>
+<script src="medir.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -637,6 +638,14 @@ $('foneTxt').innerHTML = (WHATSAPP
  ? `<span>WhatsApp +${WHATSAPP.slice(0,2)} (${WHATSAPP.slice(2,4)}) ${WHATSAPP.slice(4,-4)}-${WHATSAPP.slice(-4)}</span><span class="sep"> · </span>` : '') + `<span>Instagram @${INSTAGRAM}</span>`;
 $('nPecas').textContent = `${P.length} modelos`;
 
+/* ======== contagem anônima (medir.js) ======== */
+const medeP = (tipo,p) => { if(window.medir) p ? medir(tipo, slug(p), codOf(p, pick[P.indexOf(p)])) : medir(tipo) };
+document.addEventListener('click', e => {
+ const a = e.target.closest('a[href^="https://wa.me/"]'); if(!a) return;
+ const c = a.closest('.card'), h = c ? c.querySelector('a[href^="#"]').getAttribute('href').slice(1) : '';
+ medeP('whats', c ? P.find(p=>slug(p)===h) : cur>=0 ? P[cur] : null);
+});
+
 /* ======== vitrine ======== */
 let fT='todos', fF='todos';
 const pick = P.map(p=>p.fins[0]);
@@ -816,6 +825,7 @@ dlg.addEventListener('click', e => { if(e.target===dlg || e.target.closest('[dat
 
 const abrirPix = i => {
  const p = P[i], f = pick[i], e = est(p,f); if(!e||!e.disponivel) return;
+ medeP('comprar',p);
  atual = {i, peca:p.n, banho:f==='dourado'?'Dourado':'Ródio branco', valor:e.preco};
  let dados = {}; try{ dados = JSON.parse(localStorage.getItem('fabi-cliente')||'{}') }catch{}
  pbody.innerHTML = `
@@ -974,7 +984,7 @@ addEventListener('keydown', e => {
 const route = () => {
  const h=decodeURIComponent(location.hash.slice(1)), i=P.findIndex(p=>slug(p)===h);
  if(i>=0){
-  if(i!==cur){cur=i; img=0}
+  if(i!==cur){cur=i; img=0; medeP('peca',P[i])}
   mainEl.hidden=true; sec.hidden=false; renderPeca(i); scrollTo(0,0);
  } else {
   cur=-1; sec.hidden=true; sec.innerHTML=''; mainEl.hidden=false; document.title=T0;

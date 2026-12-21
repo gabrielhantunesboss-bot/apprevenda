@@ -47,3 +47,9 @@ Na compra pelo Pix, a cliente escolhe como receber: retirar com a Fabi (grátis)
 1. **Antes de publicar**, rode `supabase/site-frete.sql` uma vez no Supabase > SQL Editor.
 2. Os preços ficam em `api/_frete.js`. Para mudar um valor, troque o número e faça o push.
 3. Quando o pagamento é aprovado, a venda no app guarda a entrega e o endereço, o endereço vai para as observações da cliente e o frete entra no caixa como uma entrada separada ("Frete pago pela cliente"). Ao pagar a postagem, lance a saída no caixa.
+
+## Painel de desempenho (21/12/2026)
+
+- `medir.js` conta visitas, peças abertas e toques em WhatsApp e Comprar, sem cookie, IP ou nome. `api/medir.js` grava no banco com o `SITE_TOKEN`.
+- Rode `supabase/site-painel.sql` uma vez, com o seu e-mail do app no fim do arquivo. Só essa conta vê os números, na área **Site** do app Vitrine.
+- Para não contar um navegador seu, abra o site nele uma vez com `?naocontar=1` no fim do endereço (`?naocontar=0` volta a contar).
