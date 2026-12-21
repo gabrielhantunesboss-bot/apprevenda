@@ -47,6 +47,7 @@ nav a em{display:block;margin-top:4px;font:italic 400 15px/1 var(--serif);letter
 .pecas a:hover img{transform:scale(1.06)}
 footer{margin-top:40px;font:400 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
 </style>
+<script src="medir.js"></script>
 </head>
 <body>
 <main>
@@ -78,5 +79,8 @@ footer{margin-top:40px;font:400 10px/1 var(--sans);letter-spacing:.3em;text-tran
 
 <footer>Fabi Semijoias</footer>
 </main>
+<script>
+document.addEventListener('click', e => { if (e.target.closest('a[href^="https://wa.me/"]') && window.medir) medir('whats') });
+</script>
 </body>
 </html>
