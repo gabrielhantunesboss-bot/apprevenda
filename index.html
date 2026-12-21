@@ -572,7 +572,13 @@ const P = [
  {n:"Brinco Trio Ponto de Luz Laranja",cod:'175211',tipo:'brinco',fins:['rodio'],id:'brinco-trio-ponto-de-luz-laranja-175211',foto:'fotos/brinco-trio-ponto-de-luz-laranja-175211.jpg',mais:['fotos/brinco-trio-ponto-de-luz-laranja-175211-2.jpg']}
 ];
 
-const FIN = {dourado:'Banho dourado',rodio:'Banho de ródio branco'};
+const FIN = {dourado:'Banho de ouro 18K',rodio:'Banho de ródio branco'};
+/* Texto do banho de cada peça. O 18K vem da Gazin: em peça dourada de outro fornecedor,
+   ponha banho:'Banho dourado' na linha dela em P. Bicolor usa o texto da ficha (specs.js). */
+const finDe = (p,f) => p.banho || (((window.SPECS||{})[p.cod]||[]).find(([k,v])=>k==='Banho'&&/ouro.*ródio/i.test(v))||[])[1] || FIN[f];
+const minus = t => t.charAt(0).toLowerCase()+t.slice(1);
+/* 'Dourado' é o valor gravado na venda; na tela aparece o texto completo. */
+const banhoTela = v => (P[v.i] && P[v.i].n===v.peca) ? finDe(P[v.i], v.banho==='Dourado'?'dourado':'rodio') : v.banho==='Dourado' ? 'Banho dourado' : 'Banho de ródio branco';
 const TIPOS = [['todos','Todas'],['brinco','Brincos'],['argola','Argolas'],['anel','Anéis'],['colar','Colares'],['pulseira','Pulseiras'],['conjunto','Conjuntos']];
 const FINS = [['todos','Todos os banhos'],['dourado','Dourado'],['rodio','Ródio branco']];
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -672,14 +678,14 @@ const selo = (p,e) => e ? (e.disponivel>0 ? p.selo : e.reservado>0 ? 'Reservada 
 
 const card = (p,i) => {
  const f = pick[i], e = est(p,f), sl = selo(p,e);
- const msg = `Olá, Fabi! Vi no site e tenho interesse nesta peça: ${p.n} (${FIN[f].toLowerCase()}). Está disponível?`;
- const pic = p.foto ? `<img${p.capa?' class="capa"':''} src="${esc(p.foto)}" alt="${esc(p.n)}, ${FIN[f].toLowerCase()}" loading="lazy">` : art(p.arte,f);
- const dots = p.fins.map(x=>`<button type="button" class="dot ${x}" data-i="${i}" data-f="${x}" aria-pressed="${x===f}" aria-label="${FIN[x]}" title="${FIN[x]}"></button>`).join('');
+ const msg = `Olá, Fabi! Vi no site e tenho interesse nesta peça: ${p.n} (${minus(finDe(p,f))}). Está disponível?`;
+ const pic = p.foto ? `<img${p.capa?' class="capa"':''} src="${esc(p.foto)}" alt="${esc(p.n)}, ${minus(finDe(p,f))}" loading="lazy">` : art(p.arte,f);
+ const dots = p.fins.map(x=>`<button type="button" class="dot ${x}" data-i="${i}" data-f="${x}" aria-pressed="${x===f}" aria-label="${finDe(p,x)}" title="${finDe(p,x)}"></button>`).join('');
  return `<article class="card">
   <div class="pic"><a href="#${slug(p)}" aria-label="Ver detalhes: ${esc(p.n)}"></a>${pic}${sl?`<span class="tag${e&&!e.disponivel?' off':''}">${esc(sl)}</span>`:''}</div>
   <div class="info">
    <h3><a href="#${slug(p)}">${esc(p.n)}</a></h3>
-   <div class="fin">${dots}<span class="fx">${FIN[f]}</span><span class="fm">${f==='dourado'?'Dourado':'Ródio branco'}</span></div>
+   <div class="fin">${dots}<span class="fx">${finDe(p,f)}</span><span class="fm">${f==='dourado'?finDe(p,f):'Ródio branco'}</span></div>
    ${e&&e.preco?`<p class="preco">${brl(e.preco)}</p>`:''}
    ${e&&e.disponivel>0?`<a class="ask" href="#${slug(p)}">Comprar <span aria-hidden="true">→</span></a>`:`<a class="ask" href="${link(msg)}" target="_blank" rel="noopener">${e?'Avise-me':'Quero esta'} <span aria-hidden="true">→</span></a>`}
   </div></article>`;
@@ -707,7 +713,7 @@ const sec = $('peca'), mainEl = document.querySelector('main'), T0 = document.ti
 let cur = -1, img = 0;
 const fotosDe = p => [p.foto, ...(p.mais||[])].filter(Boolean);
 const specDe = p => (window.SPECS||{})[p.cod] || [];
-const msgDe = (p,f) => `Olá, Fabi! Vi no site e tenho interesse nesta peça: ${p.n} (${FIN[f].toLowerCase()}). Está disponível?`;
+const msgDe = (p,f) => `Olá, Fabi! Vi no site e tenho interesse nesta peça: ${p.n} (${minus(finDe(p,f))}). Está disponível?`;
 
 const renderPeca = i => {
  const p = P[i], f = pick[i], fs = fotosDe(p), n = P.length, e = est(p,f);
@@ -732,25 +738,25 @@ const renderPeca = i => {
    <h1>${esc(p.n)}</h1>
    ${selo(p,e)?`<span class="sel${e&&!e.disponivel?' off':''}">${esc(selo(p,e))}</span>`:''}
    ${e&&e.preco?`<p class="pprice">${brl(e.preco)}<small>no Pix</small></p>`:''}
-   <p class="lead">${!e?`Semijoia em ${FIN[f].toLowerCase()}. O valor e a disponibilidade são confirmados pela Fabi na conversa, e a mensagem já vai pronta com o nome da peça.`
-     : e.disponivel>0?`Semijoia em ${FIN[f].toLowerCase()}. Pague com Pix aqui mesmo e a peça é sua na hora. Na compra você escolhe: retirar com a Fabi ou receber em mãos em Mirassol.`
+   <p class="lead">${!e?`Semijoia em ${minus(finDe(p,f))}. O valor e a disponibilidade são confirmados pela Fabi na conversa, e a mensagem já vai pronta com o nome da peça.`
+     : e.disponivel>0?`Semijoia em ${minus(finDe(p,f))}. Pague com Pix aqui mesmo e a peça é sua na hora. Na compra você escolhe: retirar com a Fabi ou receber em mãos em Mirassol.`
      : e.reservado>0?`Alguém está finalizando a compra desta peça agora. Se o pagamento não for concluído, ela volta para a vitrine em poucos minutos.`
      : `Esta peça esgotou. Fale com a Fabi para saber se ela vai chegar de novo.`}</p>
    <p class="bh">Banho</p>
-   <div class="banhos" role="group" aria-label="Escolha o banho">${p.fins.map(x=>`<button type="button" data-fin="${x}" aria-pressed="${x===f}"><i class="${x}"></i>${x==='dourado'?'Dourado':'Ródio branco'}</button>`).join('')}</div>
+   <div class="banhos" role="group" aria-label="Escolha o banho">${p.fins.map(x=>`<button type="button" data-fin="${x}" aria-pressed="${x===f}"><i class="${x}"></i>${x==='dourado'?finDe(p,x):'Ródio branco'}</button>`).join('')}</div>
    <div class="pbtns">
     ${e&&e.disponivel>0?`<button type="button" class="btn pix" id="comprar">${ICON_PIX}Comprar com Pix</button>
     <a class="btn ghost wa" href="${link(msgDe(p,f))}" target="_blank" rel="noopener">${ICON_WA}Tirar dúvida no WhatsApp</a>`
     : e&&e.reservado>0?`<button type="button" class="btn" disabled>Reservada agora</button>
     <a class="btn ghost wa" href="${link(msgDe(p,f))}" target="_blank" rel="noopener">${ICON_WA}Falar com a Fabi</a>`
-    : e?`<a class="btn wa" href="${link(`Olá, Fabi! Vi no site que a peça ${p.n} (${FIN[f].toLowerCase()}) esgotou. Pode me avisar quando chegar de novo?`)}" target="_blank" rel="noopener">${ICON_WA}Avise-me quando chegar</a>`
+    : e?`<a class="btn wa" href="${link(`Olá, Fabi! Vi no site que a peça ${p.n} (${minus(finDe(p,f))}) esgotou. Pode me avisar quando chegar de novo?`)}" target="_blank" rel="noopener">${ICON_WA}Avise-me quando chegar</a>`
     :`<a class="btn wa" href="${link(msgDe(p,f))}" target="_blank" rel="noopener">${ICON_WA}Quero esta peça</a>`}
     <button type="button" class="btn ghost" id="share">Compartilhar esta peça</button>
    </div>
    <p class="shared" id="shared" role="status"></p>
    <dl class="spec">
     <dt>Tipo</dt><dd>${TIPO1[p.tipo]}</dd>${p.tam?`<dt>Tamanho</dt><dd>${esc(p.tam)}, 1 par (a foto mostra o trio com os 3 tamanhos)</dd>`:''}${p.aro?`<dt>Aro</dt><dd>${p.aro==='Regulável'?'Regulável, serve em vários tamanhos':esc(p.aro)}</dd>`:''}
-    ${specDe(p).some(([k])=>k==='Banho')?'':`<dt>Banho</dt><dd>${p.fins.map(x=>FIN[x]).join(' ou ')}</dd>`}
+    ${specDe(p).some(([k])=>k==='Banho')?'':`<dt>Banho</dt><dd>${p.fins.map(x=>finDe(p,x)).join(' ou ')}</dd>`}
     ${specDe(p).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
     <dt>Pagamento</dt><dd>${e?'Pix aqui no site, ou combinado com a Fabi':'Direto com a Fabi, por mensagem'}</dd>
     <dt>Entrega</dt><dd>${e?'Retirada grátis ou entrega em mãos em Mirassol. Outras cidades: combinado pelo WhatsApp':'Combinada na conversa, com entrega ou retirada'}</dd>
@@ -834,7 +840,7 @@ const abrirPix = i => {
  pbody.innerHTML = `
   <p class="eyebrow">Comprar com Pix</p>
   <h2>${esc(p.n)}</h2>
-  <p class="pxsub">${esc(FIN[f])} · <b>${brl(e.preco)}</b></p>
+  <p class="pxsub">${esc(finDe(p,f))} · <b>${brl(e.preco)}</b></p>
   <form id="pixform" novalidate>
    <label>Seu nome<input name="nome" autocomplete="name" required value="${esc(dados.nome||'')}"></label>
    <label>WhatsApp com DDD<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(17) 99999-9999" value="${esc(dados.tel||'')}"></label>
@@ -879,7 +885,7 @@ const abrirPix = i => {
    ops = j.opcoes; const temEnvio = ops.length>1;
    if(temEnvio && escolha==='retirada' && !dados.entrega) escolha = ops.slice(1).sort((a,b)=>a.valor-b.valor)[0].tipo;
    if(temEnvio) $('pxcep').textContent = 'Escolha uma das opções abaixo.';
-   else $('pxcep').innerHTML = `A entrega pelo site é só em Mirassol. Para outra cidade, <a href="${link(`Olá, Fabi! Quero a peça ${p.n} (${FIN[f].toLowerCase()}) e moro fora de Mirassol, CEP ${fm.cep.value}. Como fica o envio?`)}" target="_blank" rel="noopener">combine o envio com a Fabi no WhatsApp</a>, ou escolha retirar.`;
+   else $('pxcep').innerHTML = `A entrega pelo site é só em Mirassol. Para outra cidade, <a href="${link(`Olá, Fabi! Quero a peça ${p.n} (${minus(finDe(p,f))}) e moro fora de Mirassol, CEP ${fm.cep.value}. Como fica o envio?`)}" target="_blank" rel="noopener">combine o envio com a Fabi no WhatsApp</a>, ou escolha retirar.`;
    desenha();
   }catch{ $('pxcep').textContent = 'Não consegui calcular o frete agora. Tente de novo em instantes.' }
   // preenche o endereço pelo CEP (ViaCEP), sem apagar o que a cliente já escreveu
@@ -921,7 +927,7 @@ const mostraQR = v => {
  pbody.innerHTML = `
   <p class="eyebrow">Pague com Pix</p>
   <h2>${esc(v.peca)}</h2>
-  <p class="pxsub">${esc(v.banho)} · <b>${brl(v.valor)}</b></p>
+  <p class="pxsub">${esc(banhoTela(v))} · <b>${brl(v.valor)}</b></p>
   ${v.entrega?`<p class="pxent">${v.frete?`Peça ${brl(v.preco)} + ${esc(v.entrega)} ${brl(v.frete)}`:esc(v.entrega)}${v.endereco?`<br>${esc(v.endereco)}`:''}</p>`:''}
   <p class="pxtimer">Reservada para você por <b id="pxt">15:00</b></p>
   ${v.qr?`<img class="pxqr" src="${v.qr}" alt="QR Code do Pix">`:''}
@@ -947,13 +953,13 @@ const mostraQR = v => {
 
 const final = (v, st) => {
  pare(); salva(null); carregaEstoque();
- const msgOk = `Olá, Fabi! Acabei de comprar pelo site a peça ${v.peca} (${v.banho.toLowerCase()}) e paguei no Pix. Pedido ${v.reserva.slice(0,8).toUpperCase()}.${!v.entrega||/^Retirar/.test(v.entrega)?' Quero retirar com você, quando posso passar?':` Entrega: ${v.entrega}${v.endereco?', '+v.endereco:''}.`}`;
+ const msgOk = `Olá, Fabi! Acabei de comprar pelo site a peça ${v.peca} (${minus(banhoTela(v))}) e paguei no Pix. Pedido ${v.reserva.slice(0,8).toUpperCase()}.${!v.entrega||/^Retirar/.test(v.entrega)?' Quero retirar com você, quando posso passar?':` Entrega: ${v.entrega}${v.endereco?', '+v.endereco:''}.`}`;
  const msgCf = `Olá, Fabi! Paguei no Pix a peça ${v.peca} pelo site, mas ela já tinha sido vendida. Pedido ${v.reserva.slice(0,8).toUpperCase()}. Como fazemos?`;
  pbody.innerHTML = st==='pago' ? `
   <div class="pxok" aria-hidden="true">✓</div>
   <p class="eyebrow">Pagamento confirmado</p>
   <h2>A peça é sua!</h2>
-  <p class="pxhow">${esc(v.peca)}, ${esc(v.banho.toLowerCase())}. Pedido <b>${v.reserva.slice(0,8).toUpperCase()}</b>. ${!v.entrega||/^Retirar/.test(v.entrega)?'Agora é só combinar o dia da retirada com a Fabi.':/^Correios/.test(v.entrega)?'A Fabi posta a peça e manda o código de rastreio pelo WhatsApp.':'A Fabi chama você no WhatsApp para combinar o horário da entrega.'}</p>
+  <p class="pxhow">${esc(v.peca)}, ${esc(minus(banhoTela(v)))}. Pedido <b>${v.reserva.slice(0,8).toUpperCase()}</b>. ${!v.entrega||/^Retirar/.test(v.entrega)?'Agora é só combinar o dia da retirada com a Fabi.':/^Correios/.test(v.entrega)?'A Fabi posta a peça e manda o código de rastreio pelo WhatsApp.':'A Fabi chama você no WhatsApp para combinar o horário da entrega.'}</p>
   <a class="btn wa" href="${link(msgOk)}" target="_blank" rel="noopener">${ICON_WA}Avisar a Fabi no WhatsApp</a>
   <button type="button" class="pxlink" data-fechar>Voltar para a vitrine</button>`
  : st==='conflito' ? `
