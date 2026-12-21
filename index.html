@@ -438,6 +438,7 @@ footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;fo
 </div>
 </footer>
 
+<script src="specs.js"></script>
 <script>
 {
 /* ======== CONFIGURAÇÃO: troque aqui ========
@@ -705,6 +706,7 @@ const ICON_Z = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const sec = $('peca'), mainEl = document.querySelector('main'), T0 = document.title;
 let cur = -1, img = 0;
 const fotosDe = p => [p.foto, ...(p.mais||[])].filter(Boolean);
+const specDe = p => (window.SPECS||{})[p.cod] || [];
 const msgDe = (p,f) => `Olá, Fabi! Vi no site e tenho interesse nesta peça: ${p.n} (${FIN[f].toLowerCase()}). Está disponível?`;
 
 const renderPeca = i => {
@@ -748,7 +750,8 @@ const renderPeca = i => {
    <p class="shared" id="shared" role="status"></p>
    <dl class="spec">
     <dt>Tipo</dt><dd>${TIPO1[p.tipo]}</dd>${p.tam?`<dt>Tamanho</dt><dd>${esc(p.tam)}, 1 par (a foto mostra o trio com os 3 tamanhos)</dd>`:''}${p.aro?`<dt>Aro</dt><dd>${p.aro==='Regulável'?'Regulável, serve em vários tamanhos':esc(p.aro)}</dd>`:''}
-    <dt>Banho</dt><dd>${p.fins.map(x=>FIN[x]).join(' ou ')}</dd>
+    ${specDe(p).some(([k])=>k==='Banho')?'':`<dt>Banho</dt><dd>${p.fins.map(x=>FIN[x]).join(' ou ')}</dd>`}
+    ${specDe(p).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
     <dt>Pagamento</dt><dd>${e?'Pix aqui no site, ou combinado com a Fabi':'Direto com a Fabi, por mensagem'}</dd>
     <dt>Entrega</dt><dd>${e?'Retirada grátis ou entrega em mãos em Mirassol. Outras cidades: combinado pelo WhatsApp':'Combinada na conversa, com entrega ou retirada'}</dd>
    </dl>
