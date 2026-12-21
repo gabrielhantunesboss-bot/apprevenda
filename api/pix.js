@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   if (!configurado()) return res.status(503).json({ erro: 'Pagamento pelo site ainda não está ativo.' });
 
   const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-  const codigo = limpa(b.codigo, 20).replace(/\D/g, '');
+  const codigo = limpa(b.codigo, 20).toUpperCase().replace(/[^0-9PMG]/g, '');
   const nome = limpa(b.nome, 120), tel = limpa(b.tel, 20).replace(/\D/g, ''), email = limpa(b.email, 160).toLowerCase();
   const peca = limpa(b.peca, 120), banho = limpa(b.banho, 40);
   if (!codigo || !peca) return res.status(400).json({ erro: 'Peça inválida.' });
