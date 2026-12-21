@@ -103,7 +103,12 @@ footer .logo img{height:120px;margin:0 auto}
 .pic svg{width:100%;height:auto}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%;mix-blend-mode:multiply;transition:transform .6s}
 .card:hover .pic img{transform:scale(1.04)}
-.pic img[src*="brinco-no"]{object-fit:cover;padding:0;mix-blend-mode:normal}
+.pic img[src*="brinco-no"],.pic img.capa{object-fit:cover;padding:0;mix-blend-mode:normal}
+.semfoto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--gold-l)}
+.stage2:not(:has(#big)) .zhint,.stage2:not(:has(#big)) .zbtn{display:none}
+.stage2 .semfoto svg{max-width:160px}
+.semfoto svg{width:34%;max-width:120px}
+.semfoto span{font:400 10px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
 .tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);white-space:nowrap;font:400 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;padding:7px 12px;background:var(--paper);color:var(--gold)}
 .info{padding-top:20px;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
 .info h3{font-size:clamp(21px,2.4vw,25px);font-weight:500}
@@ -433,35 +438,144 @@ const INSTAGRAM = 'semijoiasfabi';
 const P = [
  {n:'Brinco Flor Pérola',cod:'162659',tipo:'brinco',fins:['dourado'],arte:'florPerola',foto:'fotos/brinco-flor-perola.jpg',selo:'',mais:['fotos/brinco-flor-perola-2.jpg']},
  {n:'Brinco Flor',cod:'165139',tipo:'brinco',fins:['rodio'],arte:'flor',foto:'fotos/brinco-flor.jpg',selo:'',mais:['fotos/brinco-flor-2.jpg']},
- {n:'Brinco Pérola Luxo',cod:'169026',tipo:'brinco',fins:['rodio'],arte:'perola',foto:'fotos/brinco-perola-luxo.jpg',selo:'Peça única',mais:['fotos/brinco-perola-luxo-2.jpg']},
  {n:'Brinco Círculo Triplo',cod:'170122',tipo:'brinco',fins:['dourado'],arte:'circulo',foto:'fotos/brinco-circulo-triplo.jpg',selo:'',mais:['fotos/brinco-circulo-triplo-2.jpg']},
- {n:'Brinco Abelha',cod:'171092',codF:{dourado:'171091'},tipo:'brinco',fins:['dourado','rodio'],arte:'abelha',foto:'fotos/brinco-abelha.jpg',selo:'',mais:['fotos/brinco-abelha-2.jpg']},
+ {n:'Brinco Abelha',cod:'171092',tipo:'brinco',fins:['rodio'],arte:'abelha',foto:'fotos/brinco-abelha.jpg',selo:'',mais:['fotos/brinco-abelha-2.jpg']},
  {n:'Brinco Pérola Dupla',cod:'173048',tipo:'brinco',fins:['dourado'],arte:'perolaDupla',foto:'fotos/brinco-perola-dupla.jpg',selo:'',mais:['fotos/brinco-perola-dupla-2.jpg']},
  {n:'Brinco Navete',cod:'174331',tipo:'brinco',fins:['rodio'],arte:'navete',foto:'fotos/brinco-navete.jpg',selo:'',mais:['fotos/brinco-navete-2.jpg']},
  {n:'Brinco Curvas',cod:'169177',tipo:'argola',fins:['dourado'],arte:'curvas',foto:'fotos/brinco-curvas.jpg',selo:'',mais:['fotos/brinco-curvas-2.jpg']},
  {n:'Brinco Duo Pavê',cod:'169350',tipo:'argola',fins:['dourado'],arte:'duo',foto:'fotos/brinco-duo-pave.jpg',selo:'',mais:['fotos/brinco-duo-pave-2.jpg']},
- {n:'Argola Pavê',cod:'161411',tipo:'argola',fins:['dourado'],arte:'argolaPave',foto:'fotos/argola-pave.jpg',selo:'Sob encomenda',mais:['fotos/argola-pave-2.jpg']},
- {n:'Brinco Meia Lua',cod:'168874',tipo:'brinco',fins:['rodio'],arte:'meiaLua',foto:'fotos/brinco-meia-lua.jpg',selo:'',mais:['fotos/brinco-meia-lua-2.jpg']},
- {n:'Brinco Enlace',cod:'166722',tipo:'brinco',fins:['dourado'],arte:'enlace',foto:'fotos/brinco-enlace.jpg',selo:'',mais:['fotos/brinco-enlace-2.jpg']},
- {n:'Brinco Orgânico',cod:'170370',tipo:'brinco',fins:['dourado'],arte:'organico',foto:'fotos/brinco-organico.jpg',selo:'',mais:['fotos/brinco-organico-2.jpg']},
  {n:'Brinco Trio Gota',cod:'174687',tipo:'brinco',fins:['rodio'],arte:'trioGota',foto:'fotos/brinco-trio-gota.jpg',selo:'',mais:['fotos/brinco-trio-gota-2.jpg','fotos/brinco-trio-gota-3.jpg']},
- {n:'Brinco Pavê',cod:'175017',tipo:'brinco',fins:['dourado'],arte:'pave',foto:'fotos/brinco-pave.jpg',selo:'',mais:[]},
  {n:'Brinco Coração',cod:'179381',tipo:'brinco',fins:['rodio'],arte:'coracao',foto:'fotos/brinco-coracao.jpg',selo:'',mais:['fotos/brinco-coracao-2.jpg']},
  {n:'Piercing Fake',cod:'174979',tipo:'argola',fins:['rodio'],arte:'piercing',foto:'fotos/piercing-fake.jpg',selo:'',mais:[]},
  {n:'Colar Elegance',cod:'179222',tipo:'colar',fins:['dourado'],arte:'colar',foto:'fotos/colar-elegance.jpg',selo:'Peça única',mais:['fotos/colar-elegance-2.jpg','fotos/colar-elegance-3.jpg']},
- {n:'Brinco Oval',cod:'174321',tipo:'brinco',fins:['dourado'],arte:'oval',foto:'fotos/brinco-oval.jpg',selo:'',mais:['fotos/brinco-oval-2.jpg']},
  {n:'Brinco Gota',cod:'177114',tipo:'brinco',fins:['rodio'],arte:'gota',foto:'fotos/brinco-gota.jpg',selo:'',mais:[]},
- {n:'Brinco Pena',cod:'112552',tipo:'brinco',fins:['rodio'],arte:'pena',foto:'fotos/brinco-pena.jpg',selo:'',mais:[]},
- {n:'Brinco Argola',cod:'135360',tipo:'argola',fins:['rodio','dourado'],arte:'argola',foto:'fotos/brinco-argola.jpg',selo:'',mais:[]},
  {n:'Brinco Madrepérola',cod:'118651',tipo:'brinco',fins:['rodio'],arte:'madre',foto:'fotos/brinco-madreperola.jpg',selo:'',mais:[]},
  {n:'Brinco Argola Tripla',cod:'126001',tipo:'argola',fins:['rodio'],arte:'tripla',foto:'fotos/brinco-argola-tripla.jpg',selo:'',mais:['fotos/brinco-argola-tripla-2.jpg','fotos/brinco-argola-tripla-3.jpg']},
- {n:'Brinco Nó',cod:'150621',tipo:'brinco',fins:['dourado'],arte:'no',foto:'fotos/brinco-no.jpg',selo:'',mais:[]},
- {n:'Brinco Borboleta',cod:'94809',tipo:'brinco',fins:['dourado'],arte:'borboleta',foto:'fotos/brinco-borboleta.jpg',selo:'',mais:['fotos/brinco-borboleta-2.jpg']},
- {n:'Pulseira Escamas',cod:'91608',tipo:'colar',fins:['rodio'],arte:'pulseira',foto:'fotos/pulseira-escamas.jpg',selo:'',mais:['fotos/pulseira-escamas-2.jpg','fotos/pulseira-escamas-3.jpg']}
+ /* estoque do app em 21/12/2026 */
+ {n:"Anel Solitário Flor Zircônia",cod:'10521',tipo:'anel',fins:['dourado'],id:'anel-solitario-flor-zirconia-10521'},
+ {n:"Colar Elo Português",cod:'105713',tipo:'colar',fins:['dourado'],id:'colar-elo-portugues-105713',foto:'fotos/colar-elo-portugues-105713.jpg',mais:['fotos/colar-elo-portugues-105713-2.jpg','fotos/colar-elo-portugues-105713-3.jpg']},
+ {n:"Anel Quadrado Cravejado",cod:'107100',tipo:'anel',fins:['dourado'],id:'anel-quadrado-cravejado-107100',foto:'fotos/anel-quadrado-cravejado-107100.jpg',mais:['fotos/anel-quadrado-cravejado-107100-2.jpg']},
+ {n:"Piercing Fake Elos",cod:'109211',tipo:'brinco',fins:['dourado'],id:'piercing-fake-elos-109211',foto:'fotos/piercing-fake-elos-109211.jpg'},
+ {n:"Choker Elos 45 Cm",cod:'113196',tipo:'colar',fins:['dourado'],id:'choker-elos-45-cm-113196',foto:'fotos/choker-elos-45-cm-113196.jpg'},
+ {n:"Pulseira Elo Português Liso",cod:'114353',tipo:'pulseira',fins:['rodio'],id:'pulseira-elo-portugues-liso-114353',foto:'fotos/pulseira-elo-portugues-liso-114353.jpg'},
+ {n:"Brinco Corações Liso",cod:'115411',tipo:'brinco',fins:['rodio'],id:'brinco-coracoes-liso-115411',foto:'fotos/brinco-coracoes-liso-115411.jpg'},
+ {n:"Brinco X Micro Zircônia",cod:'116789',tipo:'brinco',fins:['rodio'],id:'brinco-x-micro-zirconia-116789',foto:'fotos/brinco-x-micro-zirconia-116789.jpg',mais:['fotos/brinco-x-micro-zirconia-116789-2.jpg']},
+ {n:"Anel Cristais",cod:'116848',tipo:'anel',fins:['dourado'],id:'anel-cristais-116848',aro:'Regulável'},
+ {n:"Piercing Duplo Cristais",cod:'117733',tipo:'brinco',fins:['rodio'],id:'piercing-duplo-cristais-117733',foto:'fotos/piercing-duplo-cristais-117733.jpg'},
+ {n:"Piercing Duplo Micro Zircônia",cod:'117819',tipo:'brinco',fins:['dourado'],id:'piercing-duplo-micro-zirconia-117819',foto:'fotos/piercing-duplo-micro-zirconia-117819.jpg'},
+ {n:"Brinco Argola Torcida Lisa",cod:'121128',tipo:'argola',fins:['dourado'],id:'brinco-argola-torcida-lisa-121128',foto:'fotos/brinco-argola-torcida-lisa-121128.jpg',mais:['fotos/brinco-argola-torcida-lisa-121128-2.jpg']},
+ {n:"Brinco Cristal",cod:'123301',tipo:'brinco',fins:['rodio'],id:'brinco-cristal-123301',foto:'fotos/brinco-cristal-123301.jpg'},
+ {n:"Anel Aparador Cristais Pink",cod:'125607',tipo:'anel',fins:['rodio'],id:'anel-aparador-cristais-pink-125607',aro:'18'},
+ {n:"Brinco Ponto de Luz Rubi",cod:'126070',tipo:'brinco',fins:['rodio'],id:'brinco-ponto-de-luz-rubi-126070',foto:'fotos/brinco-ponto-de-luz-rubi-126070.jpg',mais:['fotos/brinco-ponto-de-luz-rubi-126070-2.jpg']},
+ {n:"Colar Malha Roliça",cod:'126402',tipo:'colar',fins:['dourado'],id:'colar-malha-rolica-126402',foto:'fotos/colar-malha-rolica-126402.jpg',mais:['fotos/colar-malha-rolica-126402-2.jpg','fotos/colar-malha-rolica-126402-3.jpg']},
+ {n:"Anel Solitário Cravejado Cristal",cod:'127510',tipo:'anel',fins:['dourado'],id:'anel-solitario-cravejado-cristal-127510',aro:'10'},
+ {n:"Brinco Gota Lisa",cod:'128527',tipo:'brinco',fins:['rodio'],id:'brinco-gota-lisa-128527',foto:'fotos/brinco-gota-lisa-128527.jpg',mais:['fotos/brinco-gota-lisa-128527-2.jpg']},
+ {n:"Choker Cristais",cod:'130486',tipo:'colar',fins:['rodio'],id:'choker-cristais-130486',foto:'fotos/choker-cristais-130486.jpg',mais:['fotos/choker-cristais-130486-2.jpg']},
+ {n:"Brinco Coração",cod:'13131',tipo:'brinco',fins:['rodio'],id:'brinco-coracao-13131'},
+ {n:"Brinco Coração Liso",cod:'134374',tipo:'brinco',fins:['dourado'],id:'brinco-coracao-liso-134374',foto:'fotos/brinco-coracao-liso-134374.jpg'},
+ {n:"Anel Borboleta",cod:'13489',tipo:'anel',fins:['dourado'],id:'anel-borboleta-13489',aro:'Regulável'},
+ {n:"Brinco Coração Cravejado Cristal",cod:'135291',tipo:'brinco',fins:['dourado'],id:'brinco-coracao-cravejado-cristal-135291',foto:'fotos/brinco-coracao-cravejado-cristal-135291.jpg'},
+ {n:"Brinco Zircônia Urso",cod:'135393',tipo:'brinco',fins:['rodio'],id:'brinco-zirconia-urso-135393',foto:'fotos/brinco-zirconia-urso-135393.jpg',mais:['fotos/brinco-zirconia-urso-135393-2.jpg']},
+ {n:"Pulseira Cordão Baiano 2mm",cod:'13643',tipo:'pulseira',fins:['rodio'],id:'pulseira-cordao-baiano-2mm-13643'},
+ {n:"Brinco Coração Cristais Aqua Marinha",cod:'136790',tipo:'brinco',fins:['rodio'],id:'brinco-coracao-cristais-aqua-marinha-136790',foto:'fotos/brinco-coracao-cristais-aqua-marinha-136790.jpg'},
+ {n:"Brinco Fuzion Coração Cores",cod:'13779',tipo:'brinco',fins:['dourado'],id:'brinco-fuzion-coracao-cores-13779'},
+ {n:"Brinco Liso",cod:'138473',tipo:'brinco',fins:['dourado'],id:'brinco-liso-138473',foto:'fotos/brinco-liso-138473.jpg'},
+ {n:"Brinco Liso",cod:'138475',tipo:'brinco',fins:['rodio'],id:'brinco-liso-138475',foto:'fotos/brinco-liso-138475.jpg'},
+ {n:"Brinco Borboleta Micro Zircônia",cod:'138653',tipo:'brinco',fins:['rodio'],id:'brinco-borboleta-micro-zirconia-138653',foto:'fotos/brinco-borboleta-micro-zirconia-138653.jpg'},
+ {n:"Brinco Liso",cod:'138869',tipo:'brinco',fins:['dourado'],id:'brinco-liso-138869',foto:'fotos/brinco-liso-138869.jpg'},
+ {n:"Brinco Inseto Cristal",cod:'139058',tipo:'brinco',fins:['dourado'],id:'brinco-inseto-cristal-139058',foto:'fotos/brinco-inseto-cristal-139058.jpg',mais:['fotos/brinco-inseto-cristal-139058-2.jpg']},
+ {n:"Colar Infantil Flor Color",cod:'140428',tipo:'colar',fins:['dourado'],id:'colar-infantil-flor-color-140428',foto:'fotos/colar-infantil-flor-color-140428.jpg',mais:['fotos/colar-infantil-flor-color-140428-2.jpg']},
+ {n:"Anel Cristais Color",cod:'140949',tipo:'anel',fins:['rodio'],id:'anel-cristais-color-140949',aro:'23'},
+ {n:"Brinco Argola Lisa",cod:'141101',tipo:'argola',fins:['dourado'],id:'brinco-argola-lisa-141101',foto:'fotos/brinco-argola-lisa-141101.jpg'},
+ {n:"Colar Pérolas",cod:'144623',tipo:'colar',fins:['dourado'],id:'colar-perolas-144623',foto:'fotos/colar-perolas-144623.jpg',mais:['fotos/colar-perolas-144623-2.jpg']},
+ {n:"Tornozeleira Corações Vazados Lisos",cod:'144628',tipo:'pulseira',fins:['dourado'],id:'tornozeleira-coracoes-vazados-lisos-144628',foto:'fotos/tornozeleira-coracoes-vazados-lisos-144628.jpg'},
+ {n:"Brinco Argola Micro Zircônia",cod:'145286',tipo:'argola',fins:['dourado'],id:'brinco-argola-micro-zirconia-145286',foto:'fotos/brinco-argola-micro-zirconia-145286.jpg',mais:['fotos/brinco-argola-micro-zirconia-145286-2.jpg']},
+ {n:"Brinco Argola Micro Zircônia",cod:'145288',tipo:'argola',fins:['rodio'],id:'brinco-argola-micro-zirconia-145288',foto:'fotos/brinco-argola-micro-zirconia-145288.jpg',mais:['fotos/brinco-argola-micro-zirconia-145288-2.jpg']},
+ {n:"Anel Elos Micro Zircônia",cod:'145423',tipo:'anel',fins:['rodio'],id:'anel-elos-micro-zirconia-145423',aro:'Regulável'},
+ {n:"Pulseira Malha Roliça",cod:'148567',tipo:'pulseira',fins:['rodio'],id:'pulseira-malha-rolica-148567',foto:'fotos/pulseira-malha-rolica-148567.jpg',mais:['fotos/pulseira-malha-rolica-148567-2.jpg']},
+ {n:"Brinco Ear Hook Micro Zircônia",cod:'149098',tipo:'brinco',fins:['rodio'],id:'brinco-ear-hook-micro-zirconia-149098',foto:'fotos/brinco-ear-hook-micro-zirconia-149098.jpg'},
+ {n:"Brinco Entrelaçado Micro Zircônia Bicolor",cod:'153026',tipo:'brinco',fins:['dourado'],id:'brinco-entrelacado-micro-zirconia-bicolor-153026',foto:'fotos/brinco-entrelacado-micro-zirconia-bicolor-153026.jpg',mais:['fotos/brinco-entrelacado-micro-zirconia-bicolor-153026-2.jpg','fotos/brinco-entrelacado-micro-zirconia-bicolor-153026-3.jpg']},
+ {n:"Anel Aparador Cristal",cod:'154202',tipo:'anel',fins:['rodio'],id:'anel-aparador-cristal-154202',aro:'23'},
+ {n:"Brinco X Micro Zircônia TP",cod:'154522',tipo:'brinco',fins:['rodio'],id:'brinco-x-micro-zirconia-tp-154522',foto:'fotos/brinco-x-micro-zirconia-tp-154522.jpg',mais:['fotos/brinco-x-micro-zirconia-tp-154522-2.jpg','fotos/brinco-x-micro-zirconia-tp-154522-3.jpg']},
+ {n:"Brinco Micro Zircônia",cod:'155749',tipo:'brinco',fins:['dourado'],id:'brinco-micro-zirconia-155749',foto:'fotos/brinco-micro-zirconia-155749.jpg',mais:['fotos/brinco-micro-zirconia-155749-2.jpg']},
+ {n:"Choker com Cristais e Chapa",cod:'155767',tipo:'colar',fins:['dourado'],id:'choker-com-cristais-e-chapa-155767',foto:'fotos/choker-com-cristais-e-chapa-155767.jpg',mais:['fotos/choker-com-cristais-e-chapa-155767-2.jpg']},
+ {n:"Colar Riviera Colorida Dupla",cod:'15585',tipo:'colar',fins:['dourado'],id:'colar-riviera-colorida-dupla-15585'},
+ {n:"Tornozeleira Pérolas",cod:'155875',tipo:'pulseira',fins:['dourado'],id:'tornozeleira-perolas-155875',foto:'fotos/tornozeleira-perolas-155875.jpg'},
+ {n:"Colar Cristais",cod:'156461',tipo:'colar',fins:['dourado'],id:'colar-cristais-156461',foto:'fotos/colar-cristais-156461.jpg',mais:['fotos/colar-cristais-156461-2.jpg','fotos/colar-cristais-156461-3.jpg']},
+ {n:"Brinco Redondo Vazado Liso",cod:'157301',tipo:'brinco',fins:['rodio'],id:'brinco-redondo-vazado-liso-157301',foto:'fotos/brinco-redondo-vazado-liso-157301.jpg'},
+ {n:"Anel Redondo Cravejado Rubi",cod:'157809',tipo:'anel',fins:['rodio'],id:'anel-redondo-cravejado-rubi-157809',foto:'fotos/anel-redondo-cravejado-rubi-157809.jpg',aro:'Regulável'},
+ {n:"Anel Quadrado Cravejado Esmeralda",cod:'157813',tipo:'anel',fins:['dourado'],id:'anel-quadrado-cravejado-esmeralda-157813',aro:'Regulável'},
+ {n:"Brinco Bolas Lisas",cod:'157972',tipo:'brinco',fins:['rodio'],id:'brinco-bolas-lisas-157972',foto:'fotos/brinco-bolas-lisas-157972.jpg',mais:['fotos/brinco-bolas-lisas-157972-2.jpg','fotos/brinco-bolas-lisas-157972-3.jpg']},
+ {n:"Anel Coração Cravejado Esmeralda",cod:'158107',tipo:'anel',fins:['rodio'],id:'anel-coracao-cravejado-esmeralda-158107',foto:'fotos/anel-coracao-cravejado-esmeralda-158107.jpg',aro:'Regulável'},
+ {n:"Anel Retangular Cravejado Rubi",cod:'158730',tipo:'anel',fins:['rodio'],id:'anel-retangular-cravejado-rubi-158730',aro:'25'},
+ {n:"Brinco de Argola Cravejado",cod:'16141',tipo:'argola',fins:['dourado'],id:'brinco-de-argola-cravejado-16141'},
+ {n:"Brinco Flor Pérola",cod:'163790',tipo:'brinco',fins:['dourado'],id:'brinco-flor-perola-163790',foto:'fotos/brinco-flor-perola-163790.jpg'},
+ {n:"Anel Aparador Cristais Morganita",cod:'164239',tipo:'anel',fins:['dourado'],id:'anel-aparador-cristais-morganita-164239',aro:'19'},
+ {n:"Anel Aparador Cristais Esmeralda",cod:'16436',tipo:'anel',fins:['dourado'],id:'anel-aparador-cristais-esmeralda-16436',aro:'21'},
+ {n:"Piercing Detalhado Cristal",cod:'166871',tipo:'brinco',fins:['dourado'],id:'piercing-detalhado-cristal-166871',foto:'fotos/piercing-detalhado-cristal-166871.jpg'},
+ {n:"Anel Aparador Micro Zircônia",cod:'167063',tipo:'anel',fins:['rodio'],id:'anel-aparador-micro-zirconia-167063',foto:'fotos/anel-aparador-micro-zirconia-167063.jpg',aro:'Regulável'},
+ {n:"Pulseira Palito Liso",cod:'167166',tipo:'pulseira',fins:['rodio'],id:'pulseira-palito-liso-167166',foto:'fotos/pulseira-palito-liso-167166.jpg'},
+ {n:"Anel Coração Micro Zircônia",cod:'167469',tipo:'anel',fins:['dourado'],id:'anel-coracao-micro-zirconia-167469',foto:'fotos/anel-coracao-micro-zirconia-167469.jpg',aro:'17'},
+ {n:"Anel Aparador Cristais Oval",cod:'168790',tipo:'anel',fins:['dourado'],id:'anel-aparador-cristais-oval-168790',aro:'20'},
+ {n:"Brinco Gota Lisa",cod:'169252',tipo:'brinco',fins:['dourado'],id:'brinco-gota-lisa-169252',foto:'fotos/brinco-gota-lisa-169252.jpg',mais:['fotos/brinco-gota-lisa-169252-2.jpg']},
+ {n:"Brinco Ear Hook Micro Zircônia",cod:'169268',tipo:'brinco',fins:['dourado'],id:'brinco-ear-hook-micro-zirconia-169268',foto:'fotos/brinco-ear-hook-micro-zirconia-169268.jpg',mais:['fotos/brinco-ear-hook-micro-zirconia-169268-2.jpg']},
+ {n:"Pulseira Coração Pérola",cod:'169378',tipo:'pulseira',fins:['dourado'],id:'pulseira-coracao-perola-169378',foto:'fotos/pulseira-coracao-perola-169378.jpg'},
+ {n:"Choker Coração Pérola",cod:'169382',tipo:'colar',fins:['dourado'],id:'choker-coracao-perola-169382',foto:'fotos/choker-coracao-perola-169382.jpg'},
+ {n:"Pulseira Trevo Pérola",cod:'169427',tipo:'pulseira',fins:['dourado'],id:'pulseira-trevo-perola-169427',foto:'fotos/pulseira-trevo-perola-169427.jpg'},
+ {n:"Colar Trevo Liso",cod:'169440',tipo:'colar',fins:['dourado'],id:'colar-trevo-liso-169440',foto:'fotos/colar-trevo-liso-169440.jpg'},
+ {n:"Pulseira Chapas Redondas Lisas",cod:'170304',tipo:'pulseira',fins:['dourado'],id:'pulseira-chapas-redondas-lisas-170304',foto:'fotos/pulseira-chapas-redondas-lisas-170304.jpg',mais:['fotos/pulseira-chapas-redondas-lisas-170304-2.jpg']},
+ {n:"Conjunto Pérola Micro Zircônia",cod:'170847',tipo:'conjunto',fins:['dourado'],id:'conjunto-perola-micro-zirconia-170847',foto:'fotos/conjunto-perola-micro-zirconia-170847.jpg',mais:['fotos/conjunto-perola-micro-zirconia-170847-2.jpg','fotos/conjunto-perola-micro-zirconia-170847-3.jpg']},
+ {n:"Brinco Inseto Pérola Cravejado Aqua Marinha",cod:'171091',tipo:'brinco',fins:['rodio'],id:'brinco-inseto-perola-cravejado-aqua-marinha-171091',foto:'fotos/brinco-inseto-perola-cravejado-aqua-marinha-171091.jpg'},
+ {n:"Colar Riviera Flor",cod:'17122',tipo:'colar',fins:['dourado'],id:'colar-riviera-flor-17122'},
+ {n:"Brinco Ponto de Luz Franja",cod:'172654',tipo:'brinco',fins:['dourado'],id:'brinco-ponto-de-luz-franja-172654',foto:'fotos/brinco-ponto-de-luz-franja-172654.jpg'},
+ {n:"Conjunto Flor Micro Zircônia Rubelita",cod:'172827',tipo:'conjunto',fins:['dourado'],id:'conjunto-flor-micro-zirconia-rubelita-172827',foto:'fotos/conjunto-flor-micro-zirconia-rubelita-172827.jpg',capa:1},
+ {n:"Brinco Coração Cravejado",cod:'17373',tipo:'brinco',fins:['rodio'],id:'brinco-coracao-cravejado-17373'},
+ {n:"Conjunto Ponto de Luz Cravejado em Volta",cod:'17388',tipo:'conjunto',fins:['dourado'],id:'conjunto-ponto-de-luz-cravejado-em-volta-17388'},
+ {n:"Conjunto Acetinado",cod:'17403',tipo:'conjunto',fins:['dourado'],id:'conjunto-acetinado-17403'},
+ {n:"Brinco Oval Cristais Citrino",cod:'174189',tipo:'brinco',fins:['rodio'],id:'brinco-oval-cristais-citrino-174189',foto:'fotos/brinco-oval-cristais-citrino-174189.jpg',mais:['fotos/brinco-oval-cristais-citrino-174189-2.jpg']},
+ {n:"Brinco Ear Hook Cristais",cod:'174985',tipo:'brinco',fins:['dourado'],id:'brinco-ear-hook-cristais-174985',foto:'fotos/brinco-ear-hook-cristais-174985.jpg'},
+ {n:"Brinco Ear Hook Cristais",cod:'174987',tipo:'brinco',fins:['rodio'],id:'brinco-ear-hook-cristais-174987',foto:'fotos/brinco-ear-hook-cristais-174987.jpg'},
+ {n:"Choker Detalhada Bolinhas Lisas",cod:'175638',tipo:'colar',fins:['rodio'],id:'choker-detalhada-bolinhas-lisas-175638',foto:'fotos/choker-detalhada-bolinhas-lisas-175638.jpg'},
+ {n:"Brinco 3 Pontos de Luz",cod:'175866',tipo:'brinco',fins:['dourado'],id:'brinco-3-pontos-de-luz-175866',foto:'fotos/brinco-3-pontos-de-luz-175866.jpg',mais:['fotos/brinco-3-pontos-de-luz-175866-2.jpg']},
+ {n:"Brinco Flor Cristais",cod:'175950',tipo:'brinco',fins:['rodio'],id:'brinco-flor-cristais-175950',foto:'fotos/brinco-flor-cristais-175950.jpg',mais:['fotos/brinco-flor-cristais-175950-2.jpg']},
+ {n:"Brinco Micro Zircônia",cod:'175972',tipo:'brinco',fins:['dourado'],id:'brinco-micro-zirconia-175972',foto:'fotos/brinco-micro-zirconia-175972.jpg'},
+ {n:"Brinco Argola Cristais Citrino",cod:'179064',tipo:'argola',fins:['dourado'],id:'brinco-argola-cristais-citrino-179064',foto:'fotos/brinco-argola-cristais-citrino-179064.jpg'},
+ {n:"Brinco Argola Cristais Cristal",cod:'179065',tipo:'argola',fins:['dourado'],id:'brinco-argola-cristais-cristal-179065',foto:'fotos/brinco-argola-cristais-cristal-179065.jpg'},
+ {n:"Brinco Argola Cristais Rosa Quartzo",cod:'179066',tipo:'argola',fins:['dourado'],id:'brinco-argola-cristais-rosa-quartzo-179066',foto:'fotos/brinco-argola-cristais-rosa-quartzo-179066.jpg'},
+ {n:"Brinco Argola Cristais Aqua Marinha",cod:'179068',tipo:'argola',fins:['rodio'],id:'brinco-argola-cristais-aqua-marinha-179068',foto:'fotos/brinco-argola-cristais-aqua-marinha-179068.jpg'},
+ {n:"Brinco Argola Cristais Cristal",cod:'179070',tipo:'argola',fins:['rodio'],id:'brinco-argola-cristais-cristal-179070',foto:'fotos/brinco-argola-cristais-cristal-179070.jpg'},
+ {n:"Brinco Argola Cristais Rosa Quartzo",cod:'179071',tipo:'argola',fins:['rodio'],id:'brinco-argola-cristais-rosa-quartzo-179071',foto:'fotos/brinco-argola-cristais-rosa-quartzo-179071.jpg'},
+ {n:"Colar Duplo São Bento Liso",cod:'179477',tipo:'colar',fins:['dourado'],id:'colar-duplo-sao-bento-liso-179477',foto:'fotos/colar-duplo-sao-bento-liso-179477.jpg',mais:['fotos/colar-duplo-sao-bento-liso-179477-2.jpg']},
+ {n:"Brinco Espírito Santo Micro Zircônia",cod:'179505',tipo:'brinco',fins:['dourado'],id:'brinco-espirito-santo-micro-zirconia-179505',foto:'fotos/brinco-espirito-santo-micro-zirconia-179505.jpg'},
+ {n:"Anel Aparador Micro Zircônia",cod:'17995',tipo:'anel',fins:['rodio'],id:'anel-aparador-micro-zirconia-17995',aro:'17'},
+ {n:"Anel Aparador Bolinhas Micro Zircônia",cod:'180139',tipo:'anel',fins:['rodio'],id:'anel-aparador-bolinhas-micro-zirconia-180139',foto:'fotos/anel-aparador-bolinhas-micro-zirconia-180139.jpg',aro:'19'},
+ {n:"Brinco Gota Cristal",cod:'180154',tipo:'brinco',fins:['dourado'],id:'brinco-gota-cristal-180154',foto:'fotos/brinco-gota-cristal-180154.jpg',mais:['fotos/brinco-gota-cristal-180154-2.jpg']},
+ {n:"Brinco Cristal",cod:'180168',tipo:'brinco',fins:['dourado'],id:'brinco-cristal-180168',foto:'fotos/brinco-cristal-180168.jpg'},
+ {n:"Conjunto Gota Cravejado Cristal",cod:'180172',tipo:'conjunto',fins:['rodio'],id:'conjunto-gota-cravejado-cristal-180172',foto:'fotos/conjunto-gota-cravejado-cristal-180172.jpg'},
+ {n:"Brinco Argola Micro Zircônia",cod:'181167',tipo:'argola',fins:['dourado'],id:'brinco-argola-micro-zirconia-181167',foto:'fotos/brinco-argola-micro-zirconia-181167.jpg',mais:['fotos/brinco-argola-micro-zirconia-181167-2.jpg']},
+ {n:"Canutilhos",cod:'181378',tipo:'colar',fins:['dourado'],id:'canutilhos-181378',foto:'fotos/canutilhos-181378.jpg'},
+ {n:"Brinco Árvore Micro Zircônia",cod:'181986',tipo:'brinco',fins:['dourado'],id:'brinco-arvore-micro-zirconia-181986',foto:'fotos/brinco-arvore-micro-zirconia-181986.jpg',mais:['fotos/brinco-arvore-micro-zirconia-181986-2.jpg']},
+ {n:"Brinco Meia Argola Pérola",cod:'182025',tipo:'argola',fins:['dourado'],id:'brinco-meia-argola-perola-182025',foto:'fotos/brinco-meia-argola-perola-182025.jpg',mais:['fotos/brinco-meia-argola-perola-182025-2.jpg']},
+ {n:"Brinco Torcido Micro Zircônia",cod:'182029',tipo:'brinco',fins:['dourado'],id:'brinco-torcido-micro-zirconia-182029',foto:'fotos/brinco-torcido-micro-zirconia-182029.jpg',mais:['fotos/brinco-torcido-micro-zirconia-182029-2.jpg']},
+ {n:"Brinco Corrente",cod:'48561',tipo:'brinco',fins:['dourado'],id:'brinco-corrente-48561',foto:'fotos/brinco-corrente-48561.jpg',mais:['fotos/brinco-corrente-48561-2.jpg']},
+ {n:"Anel Três Corações Onix",cod:'51087',tipo:'anel',fins:['dourado'],id:'anel-tres-coracoes-onix-51087',aro:'24'},
+ {n:"Anel Maleável Cristal",cod:'60753',tipo:'anel',fins:['dourado'],id:'anel-maleavel-cristal-60753'},
+ {n:"Argola Versace Lisa",cod:'68162',tipo:'argola',fins:['dourado'],id:'argola-versace-lisa-68162'},
+ {n:"Cordão Baiano Fino",cod:'7094',tipo:'colar',fins:['dourado'],id:'cordao-baiano-fino-7094'},
+ {n:"Anel Coração Cravejado Onix",cod:'72316',tipo:'anel',fins:['dourado'],id:'anel-coracao-cravejado-onix-72316',aro:'20'},
+ {n:"Anel Coração Cravejado Turmalina e Ametista",cod:'72453',tipo:'anel',fins:['dourado'],id:'anel-coracao-cravejado-turmalina-e-ametista-72453',aro:'21'},
+ {n:"Pulseira Fita Lisa",cod:'79723',tipo:'pulseira',fins:['rodio'],id:'pulseira-fita-lisa-79723',foto:'fotos/pulseira-fita-lisa-79723.jpg',mais:['fotos/pulseira-fita-lisa-79723-2.jpg','fotos/pulseira-fita-lisa-79723-3.jpg']},
+ {n:"Brinco Cravejado Rosa Quartzo",cod:'86677',tipo:'brinco',fins:['rodio'],id:'brinco-cravejado-rosa-quartzo-86677',foto:'fotos/brinco-cravejado-rosa-quartzo-86677.jpg',mais:['fotos/brinco-cravejado-rosa-quartzo-86677-2.jpg']},
+ {n:"Brinco Cristais",cod:'88131',tipo:'brinco',fins:['dourado'],id:'brinco-cristais-88131',foto:'fotos/brinco-cristais-88131.jpg',mais:['fotos/brinco-cristais-88131-2.jpg','fotos/brinco-cristais-88131-3.jpg']},
+ {n:"Brinco Borboleta",cod:'89027',tipo:'brinco',fins:['dourado'],id:'brinco-borboleta-89027',foto:'fotos/brinco-borboleta-89027.jpg',mais:['fotos/brinco-borboleta-89027-2.jpg']},
+ {n:"Brinco Redondo Liso",cod:'91448',tipo:'brinco',fins:['dourado'],id:'brinco-redondo-liso-91448',foto:'fotos/brinco-redondo-liso-91448.jpg',mais:['fotos/brinco-redondo-liso-91448-2.jpg','fotos/brinco-redondo-liso-91448-3.jpg']},
+ {n:"Pulseira Elo Português Liso",cod:'91883',tipo:'pulseira',fins:['dourado'],id:'pulseira-elo-portugues-liso-91883',foto:'fotos/pulseira-elo-portugues-liso-91883.jpg',mais:['fotos/pulseira-elo-portugues-liso-91883-2.jpg','fotos/pulseira-elo-portugues-liso-91883-3.jpg']},
+ {n:"Bracelete Cravejado Rosa Quartzo",cod:'93550',tipo:'pulseira',fins:['rodio'],id:'bracelete-cravejado-rosa-quartzo-93550'},
+ {n:"Bracelete Cristais Baguete Pink",cod:'93561',tipo:'pulseira',fins:['rodio'],id:'bracelete-cristais-baguete-pink-93561'}
 ];
 
 const FIN = {dourado:'Banho dourado',rodio:'Banho de ródio branco'};
-const TIPOS = [['todos','Todas'],['brinco','Brincos'],['argola','Argolas'],['colar','Colares e pulseiras']];
+const TIPOS = [['todos','Todas'],['brinco','Brincos'],['argola','Argolas'],['anel','Anéis'],['colar','Colares'],['pulseira','Pulseiras'],['conjunto','Conjuntos']];
 const FINS = [['todos','Todos os banhos'],['dourado','Dourado'],['rodio','Ródio branco']];
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
@@ -505,6 +619,7 @@ const A = {
 };
 const SINGLE = new Set(['colar','pulseira','piercing']);
 const art = (k,fin) => {
+ if(!A[k]) return `<div class="semfoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg><span>Foto em breve</span></div>`;
  const m = fin==='dourado'?'url(#gd)':'url(#rd)';
  const body = SINGLE.has(k) ? A[k](120,m) : A[k](74,m)+A[k](166,m);
  return `<svg class="ln ${fin}" viewBox="0 20 240 170" role="img" aria-label="Ilustração da peça">${body}</svg>`;
@@ -536,7 +651,7 @@ const chips = (el,list,get,set) => {
 chips($('fTipo'),TIPOS,()=>fT,v=>fT=v);
 chips($('fFin'),FINS,()=>fF,v=>{fF=v;if(v!=='todos')P.forEach((p,i)=>{if(p.fins.includes(v))pick[i]=v})});
 
-const slug = p => (p.foto||p.n).replace(/^fotos\//,'').replace(/\.[a-z]+$/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const slug = p => p.id || (p.foto||p.n).replace(/^fotos\//,'').replace(/\.[a-z]+$/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* ======== ESTOQUE E PIX ========
   Quando a Vercel tiver as chaves configuradas, /api/estoque devolve preço e quantidade
   direto do app de gestão. Sem isso (ou fora do ar), o site volta a funcionar só pelo WhatsApp. */
@@ -552,7 +667,7 @@ const selo = (p,e) => e ? (e.disponivel>0 ? p.selo : e.reservado>0 ? 'Reservada 
 const card = (p,i) => {
  const f = pick[i], e = est(p,f), sl = selo(p,e);
  const msg = `Olá, Fabi! Vi no site e tenho interesse nesta peça: ${p.n} (${FIN[f].toLowerCase()}). Está disponível?`;
- const pic = p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.n)}, ${FIN[f].toLowerCase()}" loading="lazy">` : art(p.arte,f);
+ const pic = p.foto ? `<img${p.capa?' class="capa"':''} src="${esc(p.foto)}" alt="${esc(p.n)}, ${FIN[f].toLowerCase()}" loading="lazy">` : art(p.arte,f);
  const dots = p.fins.map(x=>`<button type="button" class="dot ${x}" data-i="${i}" data-f="${x}" aria-pressed="${x===f}" aria-label="${FIN[x]}" title="${FIN[x]}"></button>`).join('');
  return `<article class="card">
   <div class="pic"><a href="#${slug(p)}" aria-label="Ver detalhes: ${esc(p.n)}"></a>${pic}${sl?`<span class="tag${e&&!e.disponivel?' off':''}">${esc(sl)}</span>`:''}</div>
@@ -564,7 +679,7 @@ const card = (p,i) => {
   </div></article>`;
 };
 const draw = () => {
- const fora = ([p,i]) => { const e = est(p,pick[i]); return e && !e.disponivel && !e.reservado ? 1 : 0 };
+ const fora = ([p,i]) => { const e = est(p,pick[i]); return e && !e.disponivel && !e.reservado ? 2 : p.foto ? 0 : 1 };
  const list = P.map((p,i)=>[p,i]).filter(([p])=>(fT==='todos'||p.tipo===fT)&&(fF==='todos'||p.fins.includes(fF))).sort((a,b)=>fora(a)-fora(b)||a[1]-b[1]);
  $('grid').innerHTML = list.length ? list.map(([p,i])=>card(p,i)).join('') : '<p class="empty">Nenhuma peça com esse filtro por enquanto.</p>';
  $('count').textContent = list.length===P.length ? `${P.length} peças na vitrine` : `${list.length} de ${P.length} peças`;
@@ -577,7 +692,7 @@ $('grid').addEventListener('click', e => {
 draw();
 
 /* ======== página da peça ======== */
-const TIPO1 = {brinco:'Brincos',argola:'Argolas',colar:'Colares e pulseiras'};
+const TIPO1 = {brinco:'Brincos',argola:'Argolas',anel:'Anéis',colar:'Colares',pulseira:'Pulseiras',conjunto:'Conjuntos'};
 const CUID = ['Coloque a semijoia por último, depois de perfume, creme e maquiagem.','Tire antes de banho, piscina, mar e atividade física.','Limpe com flanela macia e seca depois de usar.','Guarde cada peça separada, em saquinho ou caixinha, longe da umidade.'];
 const ICON_PIX = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2.5l4.2 4.2-4.2 4.2-4.2-4.2zM12 13.1l4.2 4.2-4.2 4.2-4.2-4.2zM6.7 7.8l4.2 4.2-4.2 4.2-4.2-4.2zM17.3 7.8l4.2 4.2-4.2 4.2-4.2-4.2z"/></svg>';
 const ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
@@ -597,7 +712,7 @@ const renderPeca = i => {
  <div class="pd">
   <div>
    <div class="stage2" id="stage">
-    ${src?`<img id="big" src="${esc(src)}" alt="${esc(p.n)}, foto ${img+1} de ${fs.length}" class="${/brinco-no\.jpg$/.test(src)||img>0?'cover':''}">`:art(p.arte,f)}
+    ${src?`<img id="big" src="${esc(src)}" alt="${esc(p.n)}, foto ${img+1} de ${fs.length}" class="${/brinco-no\.jpg$/.test(src)||img>0||p.capa?'cover':''}">`:art(p.arte,f)}
     <div class="lens" id="lens"></div>
     ${fs.length>1?`<div class="arrows"><button type="button" data-go="-1" aria-label="Foto anterior">‹</button><button type="button" data-go="1" aria-label="Próxima foto">›</button></div>`:''}
     <span class="zhint" id="zhint">Passe o mouse para usar a lupa</span>
@@ -627,7 +742,7 @@ const renderPeca = i => {
    </div>
    <p class="shared" id="shared" role="status"></p>
    <dl class="spec">
-    <dt>Tipo</dt><dd>${TIPO1[p.tipo]}</dd>
+    <dt>Tipo</dt><dd>${TIPO1[p.tipo]}</dd>${p.aro?`<dt>Aro</dt><dd>${p.aro==='Regulável'?'Regulável, serve em vários tamanhos':esc(p.aro)}</dd>`:''}
     <dt>Banho</dt><dd>${p.fins.map(x=>FIN[x]).join(' ou ')}</dd>
     <dt>Pagamento</dt><dd>${e?'Pix aqui no site, ou combinado com a Fabi':'Direto com a Fabi, por mensagem'}</dd>
     <dt>Entrega</dt><dd>Combinada na conversa, com entrega ou retirada</dd>
