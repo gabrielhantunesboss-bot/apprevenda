@@ -729,7 +729,14 @@ const INDICE = P.map(p => {
   const ws = palavras([p.n, p.tipo, p.cod, ...Object.values(p.codF||{}), APELIDO[p.tipo], ...p.fins.flatMap(f=>[finDe(p,f), APELIDO[f]])].filter(Boolean).join(' '));
   return [...new Set(ws.flatMap(w=>[w, raiz(w), w.replace(/ao$/,'oes').replace(/el$/,'eis')]))];
 });
-const achou = (i,termos) => termos.every(t => /^[pmg]$/.test(t)&&termos.length>1 ? INDICE[i].includes(t) : INDICE[i].some(w=>w.startsWith(t)||w.startsWith(raiz(t))));
+const achou = (i,termos) => termos.every(t => INDICE[i].some(w=>w.startsWith(t)||w.startsWith(raiz(t))));
+/* letra solta P, M ou G pode ser o tamanho: essas peças vêm primeiro, sem esconder as outras */
+const tamanho = (i,termos) => termos.length>1 && termos.some(t=>/^[pmg]$/.test(t)&&P[i].tam===t.toUpperCase()) ? 0 : 1;
+/* "c", "co" a caminho de "com": ainda não é uma palavra de busca */
+const termosDe = t => {
+  const ts = palavras(t).filter(w=>!LIGA.has(w)), u = ts[ts.length-1];
+  return ts.length>1 && [...LIGA].some(l=>l.startsWith(u)) && !P.some((p,i)=>achou(i,ts)) ? ts.slice(0,-1) : ts;
+};
 const marcaChips = () => [['fTipo',fT],['fFin',fF]].forEach(([id,v])=>$(id).querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v)));
 const buscar = t => {
   // busca nova começa na vitrine inteira; depois os filtros servem para afinar
@@ -748,8 +755,8 @@ $('lupa').onclick = () => {
 
 const draw = () => {
  const fora = ([p,i]) => { const e = est(p,pick[i]); return e && !e.disponivel && !e.reservado ? 2 : p.foto ? 0 : 1 };
- const termos = palavras(busca).filter(t=>!LIGA.has(t));
-  const list = P.map((p,i)=>[p,i]).filter(([p,i])=>achou(i,termos)&&(fT==='todos'||p.tipo===fT)&&(fF==='todos'||p.fins.includes(fF))).sort((a,b)=>fora(a)-fora(b)||a[1]-b[1]);
+ const termos = termosDe(busca);
+  const list = P.map((p,i)=>[p,i]).filter(([p,i])=>achou(i,termos)&&(fT==='todos'||p.tipo===fT)&&(fF==='todos'||p.fins.includes(fF))).sort((a,b)=>fora(a)-fora(b)||tamanho(a[1],termos)-tamanho(b[1],termos)||a[1]-b[1]);
  $('grid').innerHTML = list.length ? list.map(([p,i])=>card(p,i)).join('') : busca ? `<div class="empty">Nenhuma peça encontrada para “${esc(busca)}”${fT!=='todos'||fF!=='todos'?' com esse filtro':''}.<div class="btns"><button type="button" class="btn ghost" data-todas>Ver todas as peças</button><a class="btn" href="${esc(link(`Olá, Fabi! Procurei por “${busca}” no site e não encontrei. Você tem?`))}" target="_blank" rel="noopener">Perguntar para a Fabi</a></div></div>`
    : '<p class="empty">Nenhuma peça com esse filtro por enquanto.</p>';
  $('count').textContent = busca ? `${list.length} ${list.length===1?'peça':'peças'} para “${busca}”` : list.length===P.length ? `${P.length} peças na vitrine` : `${list.length} de ${P.length} peças`;
