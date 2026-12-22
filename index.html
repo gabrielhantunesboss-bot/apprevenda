@@ -52,7 +52,11 @@ header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
 .nav{display:flex;gap:30px}
 .nav a{text-decoration:none;font:400 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--soft);padding:8px 0;border-bottom:1px solid transparent}
 .nav a:hover{color:var(--ink);border-color:var(--gold-l)}
-.nav.r{justify-content:flex-end}
+.nav.r{justify-content:flex-end;align-items:center}
+.lupa{width:44px;height:44px;margin:0 -12px 0 -14px;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.lupa:hover{color:var(--gold)}
+@media(max-width:760px){.nav.r{gap:20px}}
+@media(max-width:380px){.nav.r{gap:16px}.nav .go{letter-spacing:.1em}}
 .logo{text-decoration:none;text-align:center;color:var(--ink);display:block}
 .logo b{display:block;font:italic 500 34px/1 var(--serif);letter-spacing:.02em}
 .logo small{display:block;font:400 10px/1 var(--sans);letter-spacing:.5em;margin-top:5px;padding-left:.5em;color:var(--gold)}
@@ -91,6 +95,15 @@ footer .logo img{height:120px;margin:0 auto}
 .head p{margin:14px 0 0;color:var(--soft);font-size:14px;letter-spacing:.06em}
 .head .eyebrow{margin:0 0 14px;color:var(--gold);font-size:12px;letter-spacing:.32em}
 .filters{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:52px}
+.busca{display:flex;align-items:center;width:100%;max-width:440px;margin:0 0 14px;border-bottom:1px solid var(--gold-l);color:var(--soft);scroll-margin-top:44px}
+.busca:focus-within{border-color:var(--ink);color:var(--ink)}
+.busca svg,.lupa svg{width:20px;height:20px;flex:none}
+.busca input{flex:1;border:0;background:none;outline:0;padding:0 12px;min-height:48px;font:300 17px/1.2 var(--sans);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:var(--soft);opacity:1}
+.busca input::-webkit-search-cancel-button{display:none}
+.busca button{width:44px;height:44px;margin-right:-12px;border:0;background:none;font:300 26px/1 var(--sans);color:var(--soft);cursor:pointer}
+.busca button:hover{color:var(--ink)}
+.busca button[hidden]{display:none}
 .row{display:flex;gap:4px 26px;flex-wrap:wrap;justify-content:center}
 .row+.row{gap:4px 20px}
 .chip{background:none;border:0;border-bottom:1px solid transparent;padding:10px 0;min-height:44px;font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);cursor:pointer}
@@ -122,6 +135,7 @@ footer .logo img{height:120px;margin:0 auto}
 .ask span{transition:transform .25s}
 .ask:hover span{transform:translateX(4px)}
 .empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:40px;font:italic 400 20px var(--serif)}
+.empty .btns{justify-content:center;margin-top:24px}
 .note{font-size:12px;color:var(--soft);margin-top:56px;text-align:center;letter-spacing:.03em}
 
 /* desenhos em traço fino */
@@ -305,7 +319,7 @@ footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;fo
  .hero .btns{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto}
  .facts div{padding:18px 6px 0!important}
  .fin .fx{display:none}
- .fin .fm{display:inline;white-space:nowrap}
+ .fin .fm{display:inline}
  footer .links{flex-direction:column;align-items:stretch;width:100%;max-width:300px}
  #foneTxt{line-height:1.9}
  #foneTxt span{display:block}
@@ -335,6 +349,7 @@ footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;fo
 <nav class="nav r" aria-label="Atalhos">
 <a href="#cuidados">Cuidados</a>
 <a class="go" href="#colecao">Ver peças</a>
+<button type="button" class="lupa" id="lupa" aria-label="Buscar peça" title="Buscar peça"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
 </nav>
 </div>
 </header>
@@ -372,9 +387,14 @@ footer .copy{border-top:1px solid #3a332c;align-self:stretch;padding-top:26px;fo
 <div class="head">
 <p class="eyebrow">A vitrine</p>
 <h2>Coleção</h2>
-<p id="count">Mostrando todas as peças</p>
+<p id="count" role="status">Mostrando todas as peças</p>
 </div>
 <div class="filters">
+<form class="busca" id="busca" role="search">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+ <input id="q" type="search" placeholder="Buscar por nome ou código" aria-label="Buscar peça por nome ou código" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="60">
+ <button type="button" id="qx" aria-label="Limpar a busca" hidden>×</button>
+</form>
 <div class="row" id="fTipo" role="group" aria-label="Filtrar por tipo"></div>
 <div class="row" id="fFin" role="group" aria-label="Filtrar por acabamento"></div>
 </div>
@@ -697,13 +717,45 @@ const card = (p,i) => {
    ${e&&e.disponivel>0?`<a class="ask" href="#${slug(p)}">Comprar <span aria-hidden="true">→</span></a>`:`<a class="ask" href="${linkP(msg,p)}" target="_blank" rel="noopener">${e?'Avise-me':'Quero esta'} <span aria-hidden="true">→</span></a>`}
   </div></article>`;
 };
+/* ======== busca ========
+   Procura no nome, tipo, banho e código. Não liga para acento, maiúscula, plural nem masculino/feminino. */
+let busca = '';
+const palavras = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+const raiz = w => w.length<4 ? w : w.replace(/oes$/,'ao').replace(/eis$/,'el').replace(/s$/,'').replace(/(d|is)[ao]$/,'$1');
+const LIGA = new Set(['de','do','da','dos','das','com','em','e','para']);
+/* outros nomes que a cliente pode digitar */
+const APELIDO = {colar:'gargantilha', pulseira:'bracelete', rodio:'prata prateado', dourado:'dourado ouro'};
+const INDICE = P.map(p => {
+  const ws = palavras([p.n, p.tipo, p.cod, ...Object.values(p.codF||{}), APELIDO[p.tipo], ...p.fins.flatMap(f=>[finDe(p,f), APELIDO[f]])].filter(Boolean).join(' '));
+  return [...new Set(ws.flatMap(w=>[w, raiz(w), w.replace(/ao$/,'oes').replace(/el$/,'eis')]))];
+});
+const achou = (i,termos) => termos.every(t => /^[pmg]$/.test(t)&&termos.length>1 ? INDICE[i].includes(t) : INDICE[i].some(w=>w.startsWith(t)||w.startsWith(raiz(t))));
+const marcaChips = () => [['fTipo',fT],['fFin',fF]].forEach(([id,v])=>$(id).querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v)));
+const buscar = t => {
+  // busca nova começa na vitrine inteira; depois os filtros servem para afinar
+  if(t.trim()&&!busca){ fT=fF='todos'; marcaChips() }
+  busca = t.trim(); if($('q').value.trim()!==busca) $('q').value = busca;
+  $('qx').hidden = !$('q').value; draw();
+};
+$('q').addEventListener('input', () => buscar($('q').value));
+$('q').addEventListener('keydown', e => { if(e.key==='Escape'){ e.preventDefault(); buscar('') } });
+$('qx').onclick = () => { $('q').value=''; buscar(''); $('q').focus() };
+$('busca').addEventListener('submit', e => { e.preventDefault(); $('q').blur() });
+$('lupa').onclick = () => {
+  if(!sec.hidden){ history.pushState(null,'','#colecao'); route() }
+  $('q').focus({preventScroll:true}); $('busca').scrollIntoView();
+};
+
 const draw = () => {
  const fora = ([p,i]) => { const e = est(p,pick[i]); return e && !e.disponivel && !e.reservado ? 2 : p.foto ? 0 : 1 };
- const list = P.map((p,i)=>[p,i]).filter(([p])=>(fT==='todos'||p.tipo===fT)&&(fF==='todos'||p.fins.includes(fF))).sort((a,b)=>fora(a)-fora(b)||a[1]-b[1]);
- $('grid').innerHTML = list.length ? list.map(([p,i])=>card(p,i)).join('') : '<p class="empty">Nenhuma peça com esse filtro por enquanto.</p>';
- $('count').textContent = list.length===P.length ? `${P.length} peças na vitrine` : `${list.length} de ${P.length} peças`;
+ const termos = palavras(busca).filter(t=>!LIGA.has(t));
+  const list = P.map((p,i)=>[p,i]).filter(([p,i])=>achou(i,termos)&&(fT==='todos'||p.tipo===fT)&&(fF==='todos'||p.fins.includes(fF))).sort((a,b)=>fora(a)-fora(b)||a[1]-b[1]);
+ $('grid').innerHTML = list.length ? list.map(([p,i])=>card(p,i)).join('') : busca ? `<div class="empty">Nenhuma peça encontrada para “${esc(busca)}”${fT!=='todos'||fF!=='todos'?' com esse filtro':''}.<div class="btns"><button type="button" class="btn ghost" data-todas>Ver todas as peças</button><a class="btn" href="${esc(link(`Olá, Fabi! Procurei por “${busca}” no site e não encontrei. Você tem?`))}" target="_blank" rel="noopener">Perguntar para a Fabi</a></div></div>`
+   : '<p class="empty">Nenhuma peça com esse filtro por enquanto.</p>';
+ $('count').textContent = busca ? `${list.length} ${list.length===1?'peça':'peças'} para “${busca}”` : list.length===P.length ? `${P.length} peças na vitrine` : `${list.length} de ${P.length} peças`;
 };
 $('grid').addEventListener('click', e => {
+  if(e.target.closest('[data-todas]')){ fT=fF='todos'; marcaChips(); buscar(''); return }
  const d = e.target.closest('.dot'); if(!d) return;
  pick[+d.dataset.i] = d.dataset.f; draw();
  const again = $('grid').querySelector(`.dot[data-i="${d.dataset.i}"][data-f="${d.dataset.f}"]`); again&&again.focus();
@@ -819,7 +871,7 @@ sec.addEventListener('click', e => {
  const t=e.target.closest('[data-img]'); if(t){showImg(+t.dataset.img); return}
  const b=e.target.closest('[data-fin]'); if(b){pick[cur]=b.dataset.fin; renderPeca(cur); draw(); sec.querySelector(`[data-fin="${b.dataset.fin}"]`)?.focus(); return}
  const d=e.target.closest('.dot'); if(d){pick[+d.dataset.i]=d.dataset.f; renderPeca(cur); draw(); return}
- const c=e.target.closest('[data-tipo]'); if(c){fT=c.dataset.tipo; $('fTipo').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===fT)); draw()}
+ const c=e.target.closest('[data-tipo]'); if(c){buscar(''); fT=c.dataset.tipo; marcaChips(); draw()}
  if(e.target.closest('#share')){
   const url=location.href, p=P[cur], out=$('shared');
   const done=t=>{out.textContent=t};
