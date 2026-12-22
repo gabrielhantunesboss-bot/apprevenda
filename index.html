@@ -671,7 +671,10 @@ const slug = p => p.id || (p.foto||p.n).replace(/^fotos\//,'').replace(/\.[a-z]+
   direto do app de gestão. Sem isso (ou fora do ar), o site volta a funcionar só pelo WhatsApp. */
 let EST = {ativo:false, pecas:{}};
 const codOf = (p,f) => String((p.codF && p.codF[f]) || p.cod || '').toUpperCase().replace(/[^0-9PMG]/g,'');
-const est = (p,f) => { const c = codOf(p,f); return EST.ativo && c && EST.pecas[c] ? EST.pecas[c] : null };
+// peça que saiu do app (excluída ou na lixeira) não volta na resposta: conta como esgotada.
+// Se a resposta vier sem nenhuma peça, é falha: o site segue só pelo WhatsApp.
+const FORA = {preco:0, disponivel:0, reservado:0};
+const est = (p,f) => { const c = codOf(p,f); return EST.ativo && c && Object.keys(EST.pecas).length ? EST.pecas[c] || FORA : null };
 const brl = v => (Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const carregaEstoque = () => fetch('api/estoque',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
  if(!j||!j.ativo) return; const antes=JSON.stringify(EST); EST=j; if(JSON.stringify(EST)!==antes){draw(); if(cur>=0) renderPeca(cur)}
