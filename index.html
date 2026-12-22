@@ -639,6 +639,8 @@ $('sprig').innerHTML = [[40,40,10],[70,24,7],[22,74,8],[96,50,6],[54,92,6],[120,
 const link = txt => WHATSAPP
  ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`
  : `https://ig.me/m/${INSTAGRAM}`;
+/* mensagem sobre uma peça: vai com o link da página dela no fim, para a Fabi abrir e ver qual é */
+const linkP = (txt,p) => link(p ? `${txt}\n\n${location.origin}${location.pathname}#${slug(p)}` : txt);
 const geral = 'Olá, Fabi! Vim pelo site e queria conhecer as peças disponíveis.';
 $('heroMsg').href = link(geral); $('footMsg').href = link(geral);
 $('foneTxt').innerHTML = (WHATSAPP
@@ -687,7 +689,7 @@ const card = (p,i) => {
    <h3><a href="#${slug(p)}">${esc(p.n)}</a></h3>
    <div class="fin">${dots}<span class="fx">${finDe(p,f)}</span><span class="fm">${f==='dourado'?finDe(p,f):'Ródio branco'}</span></div>
    ${e&&e.preco?`<p class="preco">${brl(e.preco)}</p>`:''}
-   ${e&&e.disponivel>0?`<a class="ask" href="#${slug(p)}">Comprar <span aria-hidden="true">→</span></a>`:`<a class="ask" href="${link(msg)}" target="_blank" rel="noopener">${e?'Avise-me':'Quero esta'} <span aria-hidden="true">→</span></a>`}
+   ${e&&e.disponivel>0?`<a class="ask" href="#${slug(p)}">Comprar <span aria-hidden="true">→</span></a>`:`<a class="ask" href="${linkP(msg,p)}" target="_blank" rel="noopener">${e?'Avise-me':'Quero esta'} <span aria-hidden="true">→</span></a>`}
   </div></article>`;
 };
 const draw = () => {
@@ -746,11 +748,11 @@ const renderPeca = i => {
    <div class="banhos" role="group" aria-label="Escolha o banho">${p.fins.map(x=>`<button type="button" data-fin="${x}" aria-pressed="${x===f}"><i class="${x}"></i>${x==='dourado'?finDe(p,x):'Ródio branco'}</button>`).join('')}</div>
    <div class="pbtns">
     ${e&&e.disponivel>0?`<button type="button" class="btn pix" id="comprar">${ICON_PIX}Comprar com Pix</button>
-    <a class="btn ghost wa" href="${link(msgDe(p,f))}" target="_blank" rel="noopener">${ICON_WA}Tirar dúvida no WhatsApp</a>`
+    <a class="btn ghost wa" href="${linkP(msgDe(p,f),p)}" target="_blank" rel="noopener">${ICON_WA}Tirar dúvida no WhatsApp</a>`
     : e&&e.reservado>0?`<button type="button" class="btn" disabled>Reservada agora</button>
-    <a class="btn ghost wa" href="${link(msgDe(p,f))}" target="_blank" rel="noopener">${ICON_WA}Falar com a Fabi</a>`
-    : e?`<a class="btn wa" href="${link(`Olá, Fabi! Vi no site que a peça ${p.n} (${minus(finDe(p,f))}) esgotou. Pode me avisar quando chegar de novo?`)}" target="_blank" rel="noopener">${ICON_WA}Avise-me quando chegar</a>`
-    :`<a class="btn wa" href="${link(msgDe(p,f))}" target="_blank" rel="noopener">${ICON_WA}Quero esta peça</a>`}
+    <a class="btn ghost wa" href="${linkP(msgDe(p,f),p)}" target="_blank" rel="noopener">${ICON_WA}Falar com a Fabi</a>`
+    : e?`<a class="btn wa" href="${linkP(`Olá, Fabi! Vi no site que a peça ${p.n} (${minus(finDe(p,f))}) esgotou. Pode me avisar quando chegar de novo?`,p)}" target="_blank" rel="noopener">${ICON_WA}Avise-me quando chegar</a>`
+    :`<a class="btn wa" href="${linkP(msgDe(p,f),p)}" target="_blank" rel="noopener">${ICON_WA}Quero esta peça</a>`}
     <button type="button" class="btn ghost" id="share">Compartilhar esta peça</button>
    </div>
    <p class="shared" id="shared" role="status"></p>
@@ -885,7 +887,7 @@ const abrirPix = i => {
    ops = j.opcoes; const temEnvio = ops.length>1;
    if(temEnvio && escolha==='retirada' && !dados.entrega) escolha = ops.slice(1).sort((a,b)=>a.valor-b.valor)[0].tipo;
    if(temEnvio) $('pxcep').textContent = 'Escolha uma das opções abaixo.';
-   else $('pxcep').innerHTML = `A entrega pelo site é só em Mirassol. Para outra cidade, <a href="${link(`Olá, Fabi! Quero a peça ${p.n} (${minus(finDe(p,f))}) e moro fora de Mirassol, CEP ${fm.cep.value}. Como fica o envio?`)}" target="_blank" rel="noopener">combine o envio com a Fabi no WhatsApp</a>, ou escolha retirar.`;
+   else $('pxcep').innerHTML = `A entrega pelo site é só em Mirassol. Para outra cidade, <a href="${linkP(`Olá, Fabi! Quero a peça ${p.n} (${minus(finDe(p,f))}) e moro fora de Mirassol, CEP ${fm.cep.value}. Como fica o envio?`,p)}" target="_blank" rel="noopener">combine o envio com a Fabi no WhatsApp</a>, ou escolha retirar.`;
    desenha();
   }catch{ $('pxcep').textContent = 'Não consegui calcular o frete agora. Tente de novo em instantes.' }
   // preenche o endereço pelo CEP (ViaCEP), sem apagar o que a cliente já escreveu
@@ -960,13 +962,13 @@ const final = (v, st) => {
   <p class="eyebrow">Pagamento confirmado</p>
   <h2>A peça é sua!</h2>
   <p class="pxhow">${esc(v.peca)}, ${esc(minus(banhoTela(v)))}. Pedido <b>${v.reserva.slice(0,8).toUpperCase()}</b>. ${!v.entrega||/^Retirar/.test(v.entrega)?'Agora é só combinar o dia da retirada com a Fabi.':/^Correios/.test(v.entrega)?'A Fabi posta a peça e manda o código de rastreio pelo WhatsApp.':'A Fabi chama você no WhatsApp para combinar o horário da entrega.'}</p>
-  <a class="btn wa" href="${link(msgOk)}" target="_blank" rel="noopener">${ICON_WA}Avisar a Fabi no WhatsApp</a>
+  <a class="btn wa" href="${linkP(msgOk,P[v.i])}" target="_blank" rel="noopener">${ICON_WA}Avisar a Fabi no WhatsApp</a>
   <button type="button" class="pxlink" data-fechar>Voltar para a vitrine</button>`
  : st==='conflito' ? `
   <p class="eyebrow">Pagamento recebido</p>
   <h2>Essa peça já tinha saído</h2>
   <p class="pxhow">Seu Pix chegou depois que a reserva venceu, e a peça foi vendida nesse meio tempo. A Fabi devolve o valor ou separa outra peça para você.</p>
-  <a class="btn wa" href="${link(msgCf)}" target="_blank" rel="noopener">${ICON_WA}Falar com a Fabi</a>`
+  <a class="btn wa" href="${linkP(msgCf,P[v.i])}" target="_blank" rel="noopener">${ICON_WA}Falar com a Fabi</a>`
  : `
   <p class="eyebrow">Tempo esgotado</p>
   <h2>A reserva venceu</h2>
